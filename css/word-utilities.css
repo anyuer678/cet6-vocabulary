@@ -1,0 +1,65 @@
+/* ============================================================
+   word-utilities.css — Word 应用通用工具类（非 wd1 组件）
+   ============================================================ */
+
+/* === 标签芯片（筛选器） === */
+.filter-chip{cursor:pointer;padding:4px 12px;border-radius:9999px;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:4px}
+.filter-chip.active{background:var(--primary,#5a6b3a);color:#fff}
+.filter-chip:not(.active){background:rgba(255,255,255,0.3);border:1px solid var(--border,#e8e0d0)}
+
+/* === 学习进度 === */
+.daily-goal-bar{display:flex;align-items:center;gap:8px;padding:6px 10px;background:rgba(90,107,58,0.06);border-radius:8px;border:1px solid rgba(90,107,58,0.1);margin-bottom:8px}
+.daily-goal-bar .goal-text{font-size:11px;color:#7d7566;cursor:pointer}
+.daily-goal-bar .goal-progress{flex:1}
+.daily-goal-bar .goal-count{font-size:11px;font-weight:500;cursor:pointer}
+
+/* === 学习模式选择条 === */
+.mode-bar{display:flex;gap:4px;flex-wrap:nowrap;margin-bottom:8px}
+.mode-bar .mode-btn{flex:1;white-space:nowrap;min-width:0}
+
+/* === 复习模式条 === */
+.review-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;padding:8px 12px;background:rgba(245,158,11,0.08);border-radius:8px;border:1px solid rgba(245,158,11,0.15)}
+.review-bar .review-label{font-size:13px;font-weight:600}
+
+/* === 番茄钟条 === */
+.pomodoro-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;padding:8px 12px;background:rgba(99,102,241,0.08);border-radius:8px;border:1px solid rgba(99,102,241,0.15)}
+
+/* === 单词详情弹窗 === */
+.word-detail-overlay{position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,0.4);display:none}
+.word-detail-box{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:90%;max-width:420px;background:rgba(255,255,255,0.95);border-radius:16px;padding:28px;box-shadow:0 20px 40px rgba(0,0,0,0.15)}
+.word-detail-word{font-size:28px;font-weight:700;color:var(--text,#2e2b24)}
+.word-detail-phonetic{font-size:15px;color:var(--text-secondary,#7d7566);font-family:monospace;margin-bottom:4px}
+.word-detail-pos{font-size:12px;color:var(--warning-dark,#a6853a);font-weight:700;display:inline-block;background:var(--warning-light,#faf3e0);padding:2px 10px;border-radius:9999px;margin-bottom:12px}
+.word-detail-def{font-size:18px;color:var(--text,#2e2b24);margin-bottom:12px;line-height:1.6}
+.word-detail-example{font-size:14px;color:var(--text-secondary,#7d7566);font-style:italic;padding:12px 14px;background:rgba(248,250,252,0.8);border-radius:8px;border-left:3px solid var(--primary,#5a6b3a);margin-bottom:16px}
+
+/* === 底部手机导航（移动端） === */
+.mobile-bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,0.8);backdrop-filter:blur(8px);border-top:1px solid var(--border,#e8e0d0);z-index:50;display:flex;padding:3px 4px;padding-bottom:env(safe-area-inset-bottom,3px)}
+.mobile-bottom-nav .bottom-nav-item{flex:1;background:transparent;border:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:9px;color:#7d7566;cursor:pointer;font-family:inherit;padding:4px 2px;border-radius:6px;transition:all 0.15s}
+.mobile-bottom-nav .bottom-nav-item.active{color:#5a6b3a}
+.bottom-nav-label{font-size:9px;text-align:center}
+
+/* === Toast 容器 === */
+#toastContainer{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:6px;pointer-events:none;width:90%;max-width:360px}
+
+/* === 单词列表（总览/错词） === */
+.word-list-item{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-bottom:1px solid var(--border,#e8e0d0)}
+.word-list-item .word{font-weight:600;font-size:14px}
+.word-list-item .def{font-size:12px;color:var(--text-secondary,#7d7566);margin-top:2px}
+.word-list-item .status-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+/* === 主题选择器 === */
+.v27-picker{position:fixed;bottom:12px;right:12px;z-index:9999;display:flex;gap:4px;background:rgba(30,28,24,0.85);padding:5px 7px;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,0.3)}
+.v27-picker select{padding:3px 6px;font-size:10px;background:#fff;border-radius:4px;border:1px solid #555;color:#222;max-width:100px}
+.v27-picker button{padding:3px 7px;font-size:10px;background:#5a6b3a;color:#fff;border:none;border-radius:4px;cursor:pointer}
+
+/* === 补充工具类（来自设计系统，word 未引用 v27-base.css） === */
+.bar-fill{height:100%;background:#5a6b3a;border-radius:3px;transition:width 0.3s}
+.chart-container{min-height:90px;display:flex;align-items:flex-end;gap:3px;padding:6px 0}
+.checkbox-label{display:flex;align-items:center;gap:6px;font-size:11px;color:#3d5a5a;cursor:pointer}
+.checkbox-label input[type="checkbox"]{accent-color:#5a6b3a;width:auto}
+.progress-ring{position:relative;width:80px;height:80px;display:inline-block}
+.progress-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.progress-ring-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:#5a6b3a}
+.stat-lbl{font-size:8px;color:#7d7566;margin-top:1px;letter-spacing:0.05em}
+.w-full{width:100%}

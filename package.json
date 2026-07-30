@@ -1,0 +1,26 @@
+{
+  "name": "cet6-vocabulary-app",
+  "version": "1.1.0",
+  "description": "CET-6 Vocabulary Learning App - 英语六级词汇背诵系统",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server . -p 8081",
+    "dev": "npm start",
+    "build:www": "echo web files already at root",
+    "build:apk": "npx cap sync android && cd android && gradlew.bat assembleDebug",
+    "build:exe": "cd electron && npm run build",
+    "build:all": "npm run build:apk && npm run build:exe",
+    "electron:start": "cd electron && electron .",
+    "electron:build": "cd electron && npx electron-builder --win portable",
+    "electron:build:installer": "cd electron && npx electron-builder --win",
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/status-bar": "^6.0.0",
+    "@capacitor/splash-screen": "^6.0.0"
+  }
+}

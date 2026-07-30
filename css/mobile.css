@@ -1,0 +1,185 @@
+/* ===============================================
+ * 移动端适配 v1.0（开发三典 · 词汇学习）
+ * 设计目标：
+ * 1. iOS 安全区适配（iPhone 刘海/底部 Home Indicator）
+ * 2. 触摸目标最小 44×44px（Apple HIG）
+ * 3. 模态弹窗移动端全屏化（slide-up 抽屉式）
+ * 4. 输入框 iOS 缩放防护（font-size ≥ 16px）
+ * 5. 横屏适配
+ * 6. 暗色模式适配
+ * =============================================== */
+
+/* ---------- 1. iOS 安全区基础 ---------- */
+body {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+}
+
+/* ---------- 2. 触摸目标最小尺寸 ---------- */
+@media (max-width: 768px) {
+    .btn,
+    button:not(.no-tap-target),
+    .tab-item,
+    .nav-item,
+    .action-btn,
+    [onclick]:not(.no-tap-target) {
+        min-height: 44px;
+    }
+
+    /* 卡片内按钮可保留小尺寸但提升命中区 */
+    .card button {
+        min-height: 36px;
+    }
+}
+
+/* ---------- 3. iOS 输入框缩放防护 ---------- */
+@media (max-width: 768px) {
+    .input,
+    input[type="text"],
+    input[type="search"],
+    input[type="email"],
+    input[type="password"],
+    textarea,
+    select {
+        font-size: 16px !important;
+    }
+}
+
+/* ---------- 4. 模态弹窗移动端底部抽屉式 ---------- */
+@media (max-width: 768px) {
+    .modal,
+    [class*="modal"]:not(.no-mobile-style) {
+        align-items: flex-end !important;
+    }
+    .modal-content,
+    .modal-body,
+    [class*="modal-content"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: 90vh !important;
+        border-radius: 16px 16px 0 0 !important;
+        animation: modalSlideUp 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+        padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+}
+
+@keyframes modalSlideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+/* ---------- 5. 单词卡片移动端优化 ---------- */
+@media (max-width: 768px) {
+    .word-card,
+    .card,
+    [class*="word-display"] {
+        padding: 16px !important;
+    }
+
+    /* 按钮组横排 → 移动端紧凑 */
+    .flex.gap-1[style*="flex-wrap:nowrap"] {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* 大字号内容 */
+    .text-2xl,
+    .text-3xl,
+    .text-4xl {
+        font-size: 1.75rem !important;
+    }
+}
+
+/* ---------- 6. 进度条/状态条移动端紧凑 ---------- */
+@media (max-width: 768px) {
+    .progress-bar {
+        height: 6px !important;
+    }
+    .badge,
+    .tag {
+        padding: 4px 8px !important;
+        font-size: 11px !important;
+    }
+}
+
+/* ---------- 7. 横屏适配 ---------- */
+@media (max-width: 768px) and (orientation: landscape) {
+    .card,
+    .word-card {
+        padding: 12px 16px !important;
+    }
+    .text-2xl,
+    .text-3xl {
+        font-size: 1.5rem !important;
+    }
+}
+
+/* ---------- 8. 超小屏幕（<360px）适配 ---------- */
+@media (max-width: 360px) {
+    body {
+        font-size: 14px;
+    }
+    .text-2xl,
+    .text-3xl,
+    .text-4xl {
+        font-size: 1.5rem !important;
+    }
+    .btn {
+        padding: 8px 12px !important;
+        font-size: 13px !important;
+    }
+}
+
+/* ---------- 9. 触摸反馈 ---------- */
+@media (max-width: 768px) {
+    .btn:active,
+    button:active,
+    .tab-item:active {
+        transform: scale(0.97);
+        transition: transform 0.1s ease;
+    }
+}
+
+/* ---------- 10. 暗色模式适配 ---------- */
+@media (max-width: 768px) and (prefers-color-scheme: dark) {
+    body {
+        color-scheme: dark;
+    }
+}
+
+/* ---------- 11. 防止页面缩放时字号变化 ---------- */
+@media (max-width: 768px) {
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+}
+
+/* ---------- 12. 防止橡皮筋滚动穿透 ---------- */
+@media (max-width: 768px) {
+    body {
+        overscroll-behavior-y: contain;
+    }
+    .modal,
+    .modal-overlay {
+        overscroll-behavior: contain;
+    }
+}
+
+/* ---------- 13. 单词大字号响应式 ---------- */
+@media (max-width: 768px) {
+    /* 学习页面主词居中 */
+    .word-main,
+    [class*="word-headline"] {
+        font-size: 2.25rem !important;
+        line-height: 1.2 !important;
+        text-align: center;
+    }
+    /* 音标行 */
+    .phonetic,
+    [class*="phonetic"] {
+        font-size: 0.95rem !important;
+        text-align: center;
+    }
+}

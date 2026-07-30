@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+<title>英语六级词汇背诵系统</title>
+<meta name="description" content="英语六级词汇背诵系统，彩色版支持完整动画与发音">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CET-6词汇">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/tokens-base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/icons.css">
+<link rel="stylesheet" href="css/word-utilities.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/mobile.css">
+<link rel="stylesheet" href="css/preview-components.css">
+<style>:root{--img-p1:url("theme-images/img-p1.png");--img-p2:url("theme-images/img-p2.png");--img-p3:url("theme-images/img-p3.png");--img-p4:url("theme-images/img-p4.png");--img-p5:url("theme-images/img-p5.png");--img-p6:url("theme-images/img-p6.png");--img-p7:url("theme-images/img-p7.jpg");--img-p8:url("theme-images/img-p8.jpg");--img-p9:url("theme-images/img-p9.jpg");--img-p10:url("theme-images/img-p10.jpg");--img-p11:url("theme-images/img-p11.jpg");--img-p12:url("theme-images/img-p12.jpg");--img-p13:url("theme-images/img-p13.jpg");--img-p14:url("theme-images/img-p14.jpg");--img-p15:url("theme-images/img-p15.jpg");--img-p16:url("theme-images/img-p16.jpg");--img-p17:url("theme-images/img-p17.jpg");--img-p18:url("theme-images/img-p18.jpg");--img-p19:url("theme-images/img-p19.jpg");--img-p20:url("theme-images/img-p20.jpg");--img-bg:transparent}body[data-theme="paper-1"]{--bg:var(--img-p1);--img-bg:var(--img-p1)}body[data-theme="paper-2"]{--bg:var(--img-p2);--img-bg:var(--img-p2)}body[data-theme="paper-3"]{--bg:var(--img-p3);--img-bg:var(--img-p3)}body[data-theme="paper-4"]{--bg:var(--img-p4);--img-bg:var(--img-p4)}body[data-theme="paper-5"]{--bg:var(--img-p5);--img-bg:var(--img-p5)}body[data-theme="paper-6"]{--bg:var(--img-p6);--img-bg:var(--img-p6)}body[data-theme="portrait-1"]{--bg:var(--img-p7);--img-bg:var(--img-p7)}body[data-theme="portrait-2"]{--bg:var(--img-p8);--img-bg:var(--img-p8)}body[data-theme="portrait-3"]{--bg:var(--img-p9);--img-bg:var(--img-p9)}body[data-theme="portrait-4"]{--bg:var(--img-p10);--img-bg:var(--img-p10)}body[data-theme="portrait-5"]{--bg:var(--img-p11);--img-bg:var(--img-p11)}body[data-theme="portrait-6"]{--bg:var(--img-p12);--img-bg:var(--img-p12)}body[data-theme="portrait-7"]{--bg:var(--img-p13);--img-bg:var(--img-p13)}body[data-theme="portrait-8"]{--bg:var(--img-p14);--img-bg:var(--img-p14)}body[data-theme="portrait-9"]{--bg:var(--img-p15);--img-bg:var(--img-p15)}body[data-theme="portrait-10"]{--bg:var(--img-p16);--img-bg:var(--img-p16)}body[data-theme="portrait-11"]{--bg:var(--img-p17);--img-bg:var(--img-p17)}body[data-theme="portrait-12"]{--bg:var(--img-p18);--img-bg:var(--img-p18)}body[data-theme="portrait-13"]{--bg:var(--img-p19);--img-bg:var(--img-p19)}body[data-theme="portrait-14"]{--bg:var(--img-p20);--img-bg:var(--img-p20)}body[data-theme^="solid-"]{--img-bg:none}body[data-theme^="grad-"]{--img-bg:none}body[data-theme="eink"]{--img-bg:none}body[data-theme="solid-cream"]{--bg:#faf6ed}body[data-theme="solid-paper"]{--bg:#f5efe1}body[data-theme="solid-ivory"]{--bg:#faf9f5}body[data-theme="solid-sand"]{--bg:#ede5d3}body[data-theme="solid-mist"]{--bg:#f0f4f8}body[data-theme="solid-stone"]{--bg:#f3f6f4}body[data-theme="solid-clay"]{--bg:#f5ebe0}body[data-theme="solid-ash"]{--bg:#e8e8e8}body[data-theme="grad-warm"]{--bg:linear-gradient(135deg,#f5efe1 0%,#ede5d3 50%,#f5efe1 100%)}body[data-theme="grad-sunset"]{--bg:linear-gradient(135deg,#faf6ed 0%,#f5e0c8 100%)}body[data-theme="grad-forest"]{--bg:linear-gradient(135deg,#f3f6f4 0%,#d8e4d4 100%)}body[data-theme="grad-ocean"]{--bg:linear-gradient(135deg,#f0f4f8 0%,#d8e0e8 100%)}body[data-theme="grad-mono"]{--bg:linear-gradient(135deg,#faf9f5 0%,#e8e8e8 100%)}body[data-theme="grad-paper"]{--bg:linear-gradient(180deg,#faf6ed 0%,#ede5d3 100%)}body[data-theme="grad-mint"]{--bg:linear-gradient(135deg,#faf6ed 0%,#d8e8e4 100%)}body[data-theme="grad-rose"]{--bg:linear-gradient(135deg,#faf6ed 0%,#f0d8d0 100%)}body[data-theme="eink"]{--bg:linear-gradient(135deg,#f0ede5 0%,#e8e4d8 50%,#f0ede5 100%)}
+html,body{background:var(--bg,#faf8f2)!important;background-size:cover!important;background-attachment:fixed!important}body[data-theme^="paper-"],body[data-theme^="portrait-"]{--bg:var(--img-bg)!important}
+.wd1{max-width:420px;margin:0 auto}
+.wd1-tabbar{position:fixed !important;bottom:0 !important;left:50% !important;transform:translateX(-50%);width:100%;max-width:420px;height:52px;z-index:9999;display:flex;background:rgba(250,246,237,0.82);border-top:1px solid rgba(224,216,200,0.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0)}
+.wd1-tabbar button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:9px;font-weight:500;color:#6a7a5a;cursor:pointer;font-family:inherit;padding:4px 0 6px;border:none;border-radius:0;background:transparent;border-right:1px solid rgba(150,170,130,0.15);-webkit-appearance:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-sizing:border-box;transition:background 0.12s,color 0.12s}
+.wd1-tabbar button:last-child{border-right:none}
+.wd1-tabbar button:active{background:rgba(90,107,58,0.06)}
+.wd1-tabbar button:focus{outline:none}
+.wd1-tabbar button .tb-icon{width:22px;height:22px;display:block;margin:0 auto;background-size:contain;background-repeat:no-repeat;background-position:center;opacity:0.7;filter:sepia(0.15) saturate(0.6) hue-rotate(20deg)}
+.wd1-tabbar button.active{background:rgba(90,107,58,0.12);color:#4a5a2e;font-weight:600;box-shadow:inset 0 2px 0 #5a6b3a}
+.wd1-tabbar button.active .tb-icon{opacity:1}
+@media(max-width:768px)and(orientation:landscape){.wd1{max-width:100%;padding:4px 8px 46px;min-height:100dvh}.wd1-tabbar{left:0!important;transform:none;max-width:100%;height:38px}.wd1-tabbar button{padding:2px 0 3px}.wd1-tabbar button .tb-icon{width:16px;height:16px}.wd1-tabbar button span{font-size:7px}}</style>
+</head>
+<body data-theme="paper-1">
+<div id="feedbackFlash" class="feedback-flash"></div>
+
+<div class="wd1" style="margin:0 auto;min-height:100vh;position:relative;background:transparent;padding:8px 10px 80px">
+  <div id="loading" class="text-center py-20">
+    <div class="spinner mx-auto"></div>
+    <p class="mt-4 text-gray-500 font-medium" id="loadingText">加载词汇数据中...</p>
+    <p class="mt-2 text-sm text-gray-400" id="loadingDetail"></p>
+    <div class="progress-bar max-w-xs mx-auto mt-4" style="display:none" id="loadProgressBar">
+      <div class="bar-fill" id="loadProgressFill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div id="memorize" class="tab-content active">
+    <div class="card">
+      <div id="dailyGoalBar" class="flex items-center gap-2 mb-3" style="padding:6px 10px;background:rgba(99,102,241,0.06);border-radius:var(--r-sm);border:1px solid rgba(99,102,241,0.1)">
+        <span class="text-xs text-gray-500 cursor-pointer" onclick="showTodayReview()">今日目标</span>
+        <div class="flex-1 progress-bar" style="height:4px"><div class="progress-fill" id="dailyGoalProgress" style="width:0%"></div></div>
+        <span class="text-xs font-medium cursor-pointer" id="dailyGoalText" onclick="showTodayReview()">0/50</span>
+        <span class="text-xs" id="dailyTrend"></span>
+      </div>
+      <div class="flex gap-1 mb-3" style="flex-wrap:nowrap">
+        <button class="btn btn-primary btn-sm flex-1" style="white-space:nowrap;min-width:0" onclick="speakWord()" ondblclick="event.preventDefault();showTtsDiagnostic()">发音</button>
+        <button class="btn btn-outline btn-sm flex-1" style="white-space:nowrap;min-width:0" onclick="toggleWord()" id="btnToggleDef">隐藏释义</button>
+        <button class="btn btn-outline btn-sm flex-1" style="white-space:nowrap;min-width:0" onclick="toggleFavorite()" id="btnFavorite">收藏</button>
+        <button class="btn btn-outline btn-sm flex-1" style="white-space:nowrap;min-width:0" onclick="showNoteEditor()" id="btnNote">笔记</button>
+        <button class="btn btn-outline btn-sm flex-1" style="white-space:nowrap;min-width:0" onclick="showReviewMenu()" id="btnReview">复习</button>
+        <button class="btn btn-outline btn-sm flex-1" style="white-space:nowrap;min-width:0" onclick="pomodoroStart()" id="btnPomodoro">番茄钟</button>
+      </div>
+      <div id="reviewModeBar" class="flex items-center justify-between mb-3" style="display:none;padding:8px 12px;background:rgba(245,158,11,0.08);border-radius:var(--r-sm);border:1px solid rgba(245,158,11,0.15)">
+        <div class="flex items-center gap-2">
+          <span class="text-sm font-semibold" id="reviewModeLabel">复习模式</span>
+          <span class="text-xs text-gray-500" id="reviewModeCount"></span>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="exitReviewMode()" style="padding:4px 10px;font-size:12px;color:var(--danger)">退出复习</button>
+      </div>
+      <div id="pomodoroBar" class="flex items-center justify-between mb-3" style="display:none;padding:8px 12px;background:rgba(99,102,241,0.08);border-radius:var(--r-sm);border:1px solid rgba(99,102,241,0.15)">
+        <div class="flex items-center gap-2">
+          <span class="text-sm font-semibold" id="pomodoroLabel">学习中</span>
+          <span class="text-lg font-bold font-mono" id="pomodoroTime" style="color:var(--primary)">25:00</span>
+        </div>
+        <div class="flex gap-1">
+          <button class="btn btn-ghost btn-sm" onclick="pomodoroPause()" id="btnPomodoroPause" style="padding:4px 10px;font-size:12px">暂停</button>
+          <button class="btn btn-ghost btn-sm" onclick="pomodoroStop()" id="btnPomodoroStop" style="padding:4px 10px;font-size:12px;color:var(--danger)">停止</button>
+        </div>
+      </div>
+      <div class="word-card" id="wordCard">
+        <div class="word-display" id="wordDisplay">---</div>
+        <div class="phonetic-display" id="phoneticDisplay">---</div>
+        <div class="pos-display" id="posDisplay">---</div>
+        <div class="def-display" id="defDisplay">---</div>
+        <div class="example-display" id="exampleDisplay">---</div>
+        <div id="noteIndicator" style="display:none;margin-top:12px;padding:8px 12px;background:rgba(99,102,241,0.08);border-radius:var(--r-sm);border:1px solid rgba(99,102,241,0.15);font-size:12px;color:var(--text-secondary);text-align:left;cursor:pointer" onclick="showNoteEditor()">
+          <span style="font-weight:600">笔记</span> <span id="notePreview"></span>
+        </div>
+      </div>
+      <div class="flex items-center justify-between mt-5">
+        <button class="btn btn-outline btn-sm" onclick="prevWord()">上一个</button>
+        <div class="flex items-center gap-3">
+          <span class="text-sm font-medium text-gray-500" id="wordIndex">1 / 5023</span>
+          <div class="progress-bar w-24 hidden sm:block"><div class="progress-fill" id="memorizeProgress" style="width:0%"></div></div>
+        </div>
+        <button class="btn btn-outline btn-sm" id="btnNextWord" onclick="nextWord()">下一个</button>
+      </div>
+      <div class="flex justify-center gap-3 mt-5" id="memorizeActions">
+        <button class="btn btn-danger btn-sm" id="btnMarkWrong" onclick="markWrong()"> 不认识</button>
+        <button class="btn btn-outline btn-sm" id="btnFavoriteAction" onclick="toggleFavorite()"> 收藏</button>
+        <button class="btn btn-success btn-sm" id="btnMarkMastered" onclick="markMastered()"> 已掌握</button>
+      </div>
+      <div class="flex justify-center mt-2" id="memorizeActionsHint">
+        <span class="text-xs text-gray-400" id="memorizeHint">按 方向键切换单词</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="flex items-center justify-between mb-3" onclick="toggleMemorizeFilter()" style="cursor:pointer">
+        <h3 class="font-semibold text-sm">筛选与排序</h3>
+        <span class="text-xs text-gray-400" id="memorizeFilterToggle">展开</span>
+      </div>
+      <div id="memorizeFilterPanel" style="display:none">
+        <div class="mb-3">
+          <div class="text-xs text-gray-500 mb-1">排序方式</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:var(--primary);color:#fff" onclick="setOrderFromFilter('abc',this)" id="filterOrderAbc">A-Z</span>
+            <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setOrderFromFilter('random',this)" id="filterOrderRandom">随机</span>
+            <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setOrderFromFilter('reverse',this)" id="filterOrderReverse">Z-A</span>
+          </div>
+        </div>
+        <div class="mb-3">
+          <div class="text-xs text-gray-500 mb-1">字母筛选</div>
+          <div class="flex flex-wrap gap-2" id="filterLetterChips"><span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:var(--primary);color:#fff" onclick="setFilterLetter('all',this)">全部</span><span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setFilterLetter('A',this)">A</span></div>
+        </div>
+        <div class="mb-3">
+          <div class="text-xs text-gray-500 mb-1">学习状态</div>
+          <div class="flex flex-wrap gap-2" id="filterStatusChips">
+            <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:var(--primary);color:#fff" onclick="setFilterStatus('all',this)">全部</span>
+            <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setFilterStatus('new',this)">未学习</span>
+            <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setFilterStatus('mastered',this)">已掌握</span>
+            <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setFilterStatus('wrong',this)">错词</span>
+          </div>
+        </div>
+        <div class="mb-3">
+          <div class="text-xs text-gray-500 mb-1">难度</div>
+          <div class="flex flex-wrap gap-2" id="filterDiffChips">
+            <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:var(--primary);color:#fff" onclick="setFilterDiff('all',this)">全部</span>
+            <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setFilterDiff('easy',this)">简单</span>
+            <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setFilterDiff('medium',this)">中等</span>
+            <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setFilterDiff('hard',this)">困难</span>
+          </div>
+        </div>
+        <div class="mb-3">
+          <div class="text-xs text-gray-500 mb-1">学习路径</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setLearningPath('easy-first',this)">简单优先</span>
+            <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setLearningPath('hard-first',this)">困难优先</span>
+            <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setLearningPath('new-first',this)">未学优先</span>
+            <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setLearningPath('error-first',this)">错词优先</span>
+            <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setLearningPath('smart',this)">智能推荐</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="spell" class="tab-content">
+    <div class="card">
+      <h3 class="text-lg font-semibold mb-4"> 单词默写</h3>
+      <div class="word-card">
+        <div class="text-xs text-gray-400 mb-2">根据释义和音标拼写单词</div>
+        <div class="def-display" id="spellDef">---</div>
+        <div class="phonetic-display mt-1" id="spellPhonetic">---</div>
+        <div class="pos-display mt-1" id="spellPos">---</div>
+        <div class="mt-5 flex items-center gap-2" style="max-width:320px;margin:0 auto">
+          <input type="text" class="input text-center text-lg font-mono flex-1" placeholder="请输入单词拼写..." id="spellInput" onkeydown="if(event.key==='Enter')checkSpell()" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+          <button class="btn btn-outline btn-sm" onclick="startVoiceInput('spellInput')" id="btnVoiceSpell" style="padding:8px 10px"> </button>
+        </div>
+        <div class="mt-4" id="spellResult"></div>
+        <div class="mt-1" id="spellCorrect" style="display:none;color:var(--success);font-weight:600;font-size:18px"></div>
+      </div>
+      <div class="flex justify-center gap-3 mt-5 flex-wrap">
+        <button class="btn btn-primary" onclick="checkSpell()"> 验证</button>
+        <button class="btn btn-outline" onclick="showSpellHint()"> 提示</button>
+        <button class="btn btn-outline" onclick="nextSpell()"> 跳过</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="recall" class="tab-content">
+    <div class="card">
+      <h3 class="text-lg font-semibold mb-4"> 单词回忆训练</h3>
+      <div class="grid grid-cols-2 gap-2 mb-5">
+        <button class="btn btn-outline btn-sm" onclick="setRecallMode('reverse')" id="btnRecallReverse">释义猜词</button>
+        <button class="btn btn-outline btn-sm" onclick="setRecallMode('match')" id="btnRecallMatch">单词配对</button>
+        <button class="btn btn-outline btn-sm" onclick="setRecallMode('dictation')" id="btnRecallDictation">听写练习</button>
+        <button class="btn btn-outline btn-sm" onclick="setRecallMode('challenge')" id="btnRecallChallenge">限时闯关</button>
+      </div>
+      <div id="recallReverseMode">
+        <div class="word-card">
+          <div class="text-xs text-gray-400 mb-2">根据释义写出对应的单词</div>
+          <div class="def-display" id="recallDef">---</div>
+          <div class="phonetic-display mt-1" id="recallPhonetic">---</div>
+          <div class="mt-5" style="max-width:320px;margin:0 auto">
+            <input type="text" class="input text-center text-lg font-mono" style="width:100%;box-sizing:border-box" placeholder="请输入对应的单词..." id="recallInput" onkeydown="if(event.key==='Enter')checkRecall()" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+          </div>
+          <div class="mt-4" id="recallResult"></div>
+        </div>
+        <div class="flex justify-center gap-3 mt-5">
+          <button class="btn btn-primary" onclick="checkRecall()"> 验证</button>
+          <button class="btn btn-outline" onclick="showRecallHint()"> 提示</button>
+          <button class="btn btn-outline" onclick="nextRecall()"> 下一个</button>
+        </div>
+      </div>
+      <div id="recallMatchMode" style="display:none">
+        <div class="word-card">
+          <div class="text-xs text-gray-400 mb-2">将释义与正确的单词配对</div>
+          <div class="def-display" id="matchDef">---</div>
+          <div class="grid grid-cols-2 gap-3 mt-5" id="matchOptions"></div>
+          <div class="mt-4 min-h-[28px]" id="matchResult"></div>
+        </div>
+        <div class="flex justify-center gap-3 mt-5">
+          <button class="btn btn-primary" onclick="nextMatch()">下一题</button>
+          <button class="btn btn-outline btn-sm" onclick="resetMatch()">重新出题</button>
+        </div>
+      </div>
+      <div id="recallDictationMode" style="display:none">
+        <div class="word-card">
+          <div class="text-xs text-gray-400 mb-2">听发音，写出对应的单词</div>
+          <div class="flex justify-center mb-4">
+            <button class="btn btn-primary btn-lg" onclick="playDictationAudio()" id="btnPlayDictation"> 播放发音</button>
+          </div>
+          <div class="mt-5">
+            <input type="text" class="input text-center text-lg font-mono" style="max-width:320px;margin:0 auto" placeholder="请输入听到的单词..." id="dictationInput" onkeydown="if(event.key==='Enter')checkDictation()" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+          </div>
+          <div class="mt-4 min-h-[28px]" id="dictationResult"></div>
+          <div class="mt-1" id="dictationCorrect" style="display:none;color:var(--success);font-weight:600;font-size:18px"></div>
+        </div>
+        <div class="flex justify-center gap-3 mt-5">
+          <button class="btn btn-primary" onclick="checkDictation()"> 验证</button>
+          <button class="btn btn-outline" onclick="showDictationHint()"> 提示</button>
+          <button class="btn btn-outline" onclick="nextDictation()"> 跳过</button>
+        </div>
+      </div>
+      <div id="recallChallengeMode" style="display:none">
+        <div class="word-card">
+          <div class="flex items-center justify-between mb-4">
+            <div class="text-sm text-gray-500">剩余时间: <span id="challengeTimer" class="font-bold text-lg">60</span> 秒</div>
+            <div class="text-sm text-gray-500">得分: <span id="challengeScore" class="font-bold text-lg text-indigo-600">0</span></div>
+          </div>
+          <div class="text-xs text-gray-400 mb-2">根据释义拼写单词</div>
+          <div class="def-display" id="challengeDef">---</div>
+          <div class="phonetic-display mt-1" id="challengePhonetic">---</div>
+          <div class="mt-5">
+            <input type="text" class="input text-center text-lg font-mono" style="max-width:320px;margin:0 auto" placeholder="请输入单词拼写..." id="challengeInput" onkeydown="if(event.key==='Enter')checkChallenge()" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+          </div>
+          <div class="mt-4 min-h-[28px]" id="challengeResult"></div>
+        </div>
+        <div class="flex justify-center gap-3 mt-5">
+          <button class="btn btn-primary" onclick="startChallenge()" id="btnStartChallenge">开始闯关</button>
+          <button class="btn btn-outline" onclick="checkChallenge()" id="btnCheckChallenge" style="display:none">下一个</button>
+        </div>
+        <div class="flex items-center justify-between mt-4 text-sm text-gray-500">
+          <span>正确: <span id="challengeCorrect" class="text-green-600 font-semibold">0</span></span>
+          <span>错误: <span id="challengeWrong" class="text-red-600 font-semibold">0</span></span>
+          <span>正确率: <span id="challengeRate" class="font-semibold">0%</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="quiz" class="tab-content">
+    <div class="card">
+      <h3 class="text-lg font-semibold mb-4"> 选择题练习</h3>
+      <div class="word-card">
+        <div class="text-xs text-gray-400 mb-2">选择正确的释义</div>
+        <div class="word-display" id="quizWord">---</div>
+        <div class="phonetic-display" id="quizPhonetic">---</div>
+        <div class="pos-display" id="quizPos">---</div>
+        <div class="grid grid-cols-1 gap-3 mt-5" id="quizOptions">
+        </div>
+        <div class="mt-4 min-h-[28px]" id="quizResult"></div>
+      </div>
+      <div class="flex justify-center gap-3 mt-5">
+        <button class="btn btn-primary" onclick="nextQuiz()">下一题</button>
+        <button class="btn btn-outline" onclick="speakQuizWord()"> 发音</button>
+      </div>
+      <div class="flex items-center justify-between mt-4 text-sm text-gray-500">
+        <span>正确: <span id="quizCorrect" class="text-green-600 font-semibold">0</span></span>
+        <span>错误: <span id="quizWrong" class="text-red-600 font-semibold">0</span></span>
+        <span>正确率: <span id="quizRate" class="font-semibold">0%</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="errors" class="tab-content">
+    <div class="card">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <h3 class="text-lg font-semibold"> 错词本</h3>
+        <div class="flex gap-2 flex-wrap">
+          <button class="btn btn-primary btn-sm" onclick="reviewErrors()"> 针对性复习</button>
+          <button class="btn btn-outline btn-sm" onclick="exportErrors()">导出 TXT</button>
+          <button class="btn btn-outline btn-sm" onclick="shareErrorCard()">分享卡片</button>
+          <button class="btn btn-danger btn-sm" onclick="clearErrors()"> 清空</button>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <div class="text-sm font-medium text-gray-500" id="errorCount">共 0 个错词</div>
+        <input type="text" class="input" style="max-width:200px" placeholder="搜索错词..." id="errorSearch" oninput="renderErrors()">
+      </div>
+      <div class="mb-3">
+        <div class="text-xs text-gray-500 mb-1">错误次数</div>
+        <div class="flex flex-wrap gap-2" id="errorCountChips">
+          <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:var(--primary);color:#fff" onclick="setErrorCountFilter('all',this)">全部</span>
+          <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setErrorCountFilter('1',this)">1次</span>
+          <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setErrorCountFilter('2-5',this)">2-5次</span>
+          <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setErrorCountFilter('5+',this)">5次以上</span>
+        </div>
+      </div>
+      <div class="mb-3">
+        <div class="text-xs text-gray-500 mb-1">添加时间</div>
+        <div class="flex flex-wrap gap-2" id="errorTimeChips">
+          <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:var(--primary);color:#fff" onclick="setErrorTimeFilter('all',this)">全部</span>
+          <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setErrorTimeFilter('today',this)">今天</span>
+          <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setErrorTimeFilter('week',this)">本周</span>
+          <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setErrorTimeFilter('month',this)">本月</span>
+        </div>
+      </div>
+      <div class="max-h-96 overflow-y-auto rounded-lg border border-gray-100" id="errorList">
+        <p class="text-gray-400 text-center py-10">暂无错词，继续加油！</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="overview" class="tab-content">
+    <div class="card">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <h3 class="text-lg font-semibold"> 单词总览 <span class="text-sm font-normal text-gray-400" id="overviewCount">(0词)</span></h3>
+        <button class="btn btn-primary btn-sm" onclick="speakOverviewWord()"> 发音</button>
+      </div>
+      <div class="mb-4">
+        <input type="text" class="input w-full mb-3" placeholder="搜索单词或释义..." id="overviewSearch" oninput="renderOverview()">
+        <div class="flex items-center justify-between mb-2" onclick="toggleOverviewFilter()" style="cursor:pointer">
+          <span class="text-sm font-medium text-gray-500">筛选与排序</span>
+          <span class="text-xs text-gray-400" id="overviewFilterToggle">展开</span>
+        </div>
+        <div id="overviewFilterPanel" style="display:none">
+          <div class="mb-2">
+            <div class="text-xs text-gray-500 mb-1">学习状态</div>
+            <div class="flex flex-wrap gap-2" id="overviewStatusChips">
+              <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:var(--primary);color:#fff" onclick="setOverviewStatus('all',this)">全部</span>
+              <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setOverviewStatus('new',this)">未学习</span>
+              <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setOverviewStatus('mastered',this)">已掌握</span>
+              <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setOverviewStatus('wrong',this)">错词</span>
+              <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setOverviewStatus('favorite',this)">已收藏</span>
+            </div>
+          </div>
+          <div class="mb-2">
+            <div class="text-xs text-gray-500 mb-1">难度</div>
+            <div class="flex flex-wrap gap-2" id="overviewDiffChips">
+              <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:var(--primary);color:#fff" onclick="setOverviewDiff('all',this)">全部</span>
+              <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setOverviewDiff('easy',this)">简单</span>
+              <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setOverviewDiff('medium',this)">中等</span>
+              <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setOverviewDiff('hard',this)">困难</span>
+            </div>
+          </div>
+          <div class="mb-2">
+            <div class="text-xs text-gray-500 mb-1">排序</div>
+            <div class="flex flex-wrap gap-2" id="overviewSortChips">
+              <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:var(--primary);color:#fff" onclick="setOverviewSort('abc',this)">A-Z</span>
+              <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setOverviewSort('reverse',this)">Z-A</span>
+              <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setOverviewSort('status',this)">按状态</span>
+            </div>
+          </div>
+          <div>
+            <div class="text-xs text-gray-500 mb-1">字母</div>
+            <div class="flex flex-wrap gap-2" id="overviewLetterChips">
+              <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:var(--primary);color:#fff" onclick="setOverviewLetter('all',this)">全部</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-3 mb-3 text-xs text-gray-500">
+        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-green-500 inline-block"></span> 已掌握</span>
+        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span> 错词</span>
+        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-gray-300 inline-block"></span> 未学习</span>
+      </div>
+      <div class="max-h-[60vh] overflow-y-auto rounded-lg border border-gray-100" id="overviewList">
+        <p class="text-gray-400 text-center py-10">加载中...</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="stats" class="tab-content">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+      <div class="stat-card" onclick="showStatDetail('total')"><div class="stat-num" id="statTotal">0</div><div class="stat-label">总词汇量</div></div>
+      <div class="stat-card" onclick="showStatDetail('mastered')"><div class="stat-num" id="statMastered">0</div><div class="stat-label">已掌握</div></div>
+      <div class="stat-card" onclick="showStatDetail('wrong')"><div class="stat-num" id="statWrong">0</div><div class="stat-label">错词数</div></div>
+      <div class="stat-card" onclick="showStatDetail('time')"><div class="stat-num" id="statTime">0</div><div class="stat-label">学习时长(分钟)</div></div>
+    </div>
+    <div class="card mb-4" id="checkinCard">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-semibold">每日打卡</h3>
+        <span class="text-sm text-gray-400" id="checkinStreak">连续 0 天</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <div id="checkinBtn" onclick="doCheckin()" style="width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;cursor:pointer;transition:all 0.3s;background:var(--border-light);border:3px solid var(--border)">
+          <span id="checkinIcon" style="opacity:0.3">✓</span>
+        </div>
+        <div class="flex-1">
+          <div class="text-sm font-medium" id="checkinStatus">今日未打卡</div>
+          <div class="text-xs text-gray-400 mt-1" id="checkinHistory">本月打卡: 0 天</div>
+          <div class="progress-bar mt-2" style="height:6px"><div class="progress-fill" id="checkinProgress" style="width:0%"></div></div>
+          <div class="text-xs text-gray-400 mt-1" id="checkinGoal">目标: 每日学习后打卡</div>
+        </div>
+      </div>
+    </div>
+    <div class="card mb-4">
+      <h3 class="font-semibold mb-4">学习排行</h3>
+      <div id="leaderboardContent">
+        <div class="space-y-3" id="leaderboardList"></div>
+      </div>
+    </div>
+    <div class="card mb-4">
+      <h3 class="font-semibold mb-4">学习洞察</h3>
+      <div id="learningInsights" class="space-y-3">
+        <p class="text-gray-400 text-sm">加载中...</p>
+      </div>
+    </div>
+    <div class="card mb-4">
+      <h3 class="font-semibold mb-4">效率分析</h3>
+      <div id="efficiencyAnalysis" class="space-y-3">
+        <p class="text-gray-400 text-sm">加载中...</p>
+      </div>
+    </div>
+    <div class="card mb-4">
+      <h3 class="font-semibold mb-4">学习路径</h3>
+      <div id="learningPath" class="space-y-3">
+        <p class="text-gray-400 text-sm">加载中...</p>
+      </div>
+    </div>
+    <div class="flex gap-2 mb-4">
+      <button class="btn btn-primary btn-sm" onclick="generateStatCard()">生成统计卡片</button>
+      <button class="btn btn-outline btn-sm" onclick="shareProgress()">分享进度</button>
+    </div>
+    <div id="statDetailPanel" class="card" style="display:none">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-semibold" id="statDetailTitle"></h3>
+        <button class="btn btn-ghost btn-sm" onclick="$('statDetailPanel').style.display='none'">关闭</button>
+      </div>
+      <div id="statDetailContent"></div>
+    </div>
+    <div class="card">
+      <h3 class="font-semibold mb-4">掌握进度</h3>
+      <div class="flex items-center gap-4">
+        <div class="flex-shrink-0" style="width:80px;height:80px">
+          <svg viewBox="0 0 36 36" style="transform:rotate(-90deg)">
+            <circle cx="18" cy="18" r="15.9" fill="none" stroke="#e2e8f0" stroke-width="3"/>
+            <circle cx="18" cy="18" r="15.9" fill="none" stroke="#6366f1" stroke-width="3" stroke-dasharray="0 100" id="progressRing" stroke-linecap="round"/>
+          </svg>
+          <div style="position:relative;top:-60px;text-align:center;font-size:14px;font-weight:700;color:#6366f1" id="progressPercent">0%</div>
+        </div>
+        <div class="flex-1">
+          <div class="text-sm text-gray-500" id="progressDetail">已掌握 0 / 5023</div>
+          <div class="text-xs text-gray-400 mt-1">剩余 <span id="progressRemaining">5023</span> 词</div>
+        </div>
+      </div>
+    </div>
+    <div class="card mt-4">
+      <h3 class="font-semibold mb-4">今日学习</h3>
+      <div class="grid grid-cols-3 gap-4">
+        <div class="stat-card"><div class="stat-num" id="statToday">0</div><div class="stat-label">今日学习单词</div></div>
+        <div class="stat-card" onclick="showStatDetail('goal')"><div class="stat-num" id="statTodayGoal">50</div><div class="stat-label">每日目标</div></div>
+        <div class="stat-card" onclick="showStatDetail('streak')"><div class="stat-num" id="statStreak">0</div><div class="stat-label">连续天数</div></div>
+      </div>
+    </div>
+    <div class="card mt-4">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-semibold" id="chartTitle">近7天学习量</h3>
+        <div class="flex gap-1">
+          <button class="btn btn-primary btn-sm" onclick="setChartRange(7)" id="btnChart7">7天</button>
+          <button class="btn btn-outline btn-sm" onclick="setChartRange(30)" id="btnChart30">30天</button>
+        </div>
+      </div>
+      <div id="weeklyChart" style="display:flex;align-items:flex-end;gap:3px;height:140px;padding:0 4px;overflow-x:auto;-webkit-overflow-scrolling:touch"></div>
+      <div id="chartDetail" style="display:none;margin-top:12px;padding:12px;background:rgba(0,0,0,0.03);border-radius:8px;font-size:13px"></div>
+    </div>
+    <div class="card mt-4">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-semibold">每日挑战</h3>
+        <span class="text-xs text-gray-400" id="challengeDate"></span>
+      </div>
+      <div id="dailyChallenges" class="space-y-2">
+        <p class="text-gray-400 text-sm">加载中...</p>
+      </div>
+    </div>
+    <div class="card mt-4">
+      <h3 class="font-semibold mb-4">难度分布</h3>
+      <div class="grid grid-cols-3 gap-3 text-center mb-4">
+        <div class="stat-card" onclick="showStatDetail('easy')"><div class="text-2xl font-bold text-green-600" id="statEasy">0</div><div class="text-xs text-gray-400">简单</div></div>
+        <div class="stat-card" onclick="showStatDetail('medium')"><div class="text-2xl font-bold text-yellow-600" id="statMedium">0</div><div class="text-xs text-gray-400">中等</div></div>
+        <div class="stat-card" onclick="showStatDetail('hard')"><div class="text-2xl font-bold text-red-600" id="statHard">0</div><div class="text-xs text-gray-400">困难</div></div>
+      </div>
+      <div id="masteryChart" style="height:120px"></div>
+    </div>
+    <div class="card mt-4">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-semibold">连续学习</h3>
+        <span class="text-sm text-gray-400" id="streakCount">0 天</span>
+      </div>
+      <div id="streakCalendar" style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:10px"></div>
+      <div class="flex justify-between text-xs text-gray-400 mt-2">
+        <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+      </div>
+    </div>
+    <div class="card mt-4">
+      <h3 class="font-semibold mb-4">弱点分析</h3>
+      <div id="weaknessAnalysis" class="space-y-3">
+        <p class="text-gray-400 text-sm">加载中...</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="notes" class="tab-content">
+    <div class="card">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-semibold">单词笔记</h3>
+        <span class="text-sm text-gray-400" id="notesCount">0 条笔记</span>
+      </div>
+      <div class="mb-4">
+        <input type="text" class="input w-full" placeholder="搜索单词或笔记内容..." id="notesSearch" oninput="renderNotesList()">
+      </div>
+      <div id="notesList" class="space-y-2">
+        <p class="text-gray-400 text-center py-10">暂无笔记</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="settings" class="tab-content">
+    <div class="card">
+      <h3 class="text-lg font-semibold mb-4">学习设置</h3>
+      <div class="space-y-4 max-w-md">
+        <div>
+          <label class="block text-sm font-medium mb-1">每日学习目标（单词数）</label>
+          <input type="number" class="input" id="dailyGoal" value="50" min="5" max="500" style="max-width:200px">
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">学习提醒时间</label>
+          <input type="time" class="input" id="reminderTime" value="09:00" style="max-width:200px">
+        </div>
+        <div class="flex items-center gap-3">
+          <input type="checkbox" id="reminderEnabled" checked class="w-4 h-4 accent-indigo-600">
+          <label class="text-sm">启用每日学习提醒</label>
+        </div>
+        <button class="btn btn-primary" onclick="saveSettings()">保存设置</button>
+      </div>
+    </div>
+
+    <div class="card mt-4">
+      <h3 class="text-lg font-semibold mb-4">词库管理</h3>
+      <div class="space-y-3">
+        <div class="flex items-center justify-between p-3 rounded" style="background:rgba(255,255,255,0.25);border:1px solid rgba(226,232,240,0.3)">
+          <div>
+            <div class="font-medium">当前词库：CET-6</div>
+            <div class="text-sm text-gray-500" id="vocabCount">5023 个单词</div>
+          </div>
+          <span class="text-xs text-green-600">已启用</span>
+        </div>
+        <div class="flex items-center justify-between p-3 rounded" style="background:rgba(255,255,255,0.25);border:1px solid rgba(226,232,240,0.3)">
+          <div>
+            <div class="font-medium">自定义词库</div>
+            <div class="text-sm text-gray-500" id="customVocabCount">未导入</div>
+          </div>
+          <div class="flex gap-2">
+            <button class="btn btn-outline btn-sm" onclick="importCustomVocab()">导入</button>
+            <button class="btn btn-outline btn-sm" onclick="exportCustomVocab()">导出</button>
+          </div>
+        </div>
+        <div class="p-3 rounded opacity-50" style="background:rgba(255,255,255,0.15);border:1px solid rgba(226,232,240,0.2)">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="font-medium">CET-4</div>
+              <div class="text-sm text-gray-500">约 4500 个单词</div>
+            </div>
+            <span class="text-xs text-gray-400">即将推出</span>
+          </div>
+        </div>
+        <div class="p-3 rounded opacity-50" style="background:rgba(255,255,255,0.15);border:1px solid rgba(226,232,240,0.2)">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="font-medium">考研词汇</div>
+              <div class="text-sm text-gray-500">约 5500 个单词</div>
+            </div>
+            <span class="text-xs text-gray-400">即将推出</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between p-3 rounded opacity-50" style="background:rgba(255,255,255,0.15);border:1px solid rgba(226,232,240,0.2)">
+          <div>
+            <div class="font-medium">雅思 / 托福 / GRE</div>
+            <div class="text-sm text-gray-500">多词库扩展</div>
+          </div>
+          <span class="text-xs text-gray-400">规划中</span>
+        </div>
+        <div class="flex items-center justify-between p-3 rounded opacity-50" style="background:rgba(255,255,255,0.15);border:1px solid rgba(226,232,240,0.2)">
+          <div>
+            <div class="font-medium">自定义词库导入</div>
+            <div class="text-sm text-gray-500">支持 TXT / CSV / JSON / Anki</div>
+          </div>
+          <span class="text-xs text-gray-400">规划中</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-4">
+      <h3 class="text-lg font-semibold mb-4">学习模式</h3>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="p-3 rounded text-center" style="background:rgba(255,255,255,0.25);border:1px solid rgba(226,232,240,0.3)">
+          <div class="font-medium">背诵</div>
+          <div class="text-xs text-gray-500">已可用</div>
+        </div>
+        <div class="p-3 rounded text-center" style="background:rgba(255,255,255,0.25);border:1px solid rgba(226,232,240,0.3)">
+          <div class="font-medium">默写</div>
+          <div class="text-xs text-gray-500">已可用</div>
+        </div>
+        <div class="p-3 rounded text-center" style="background:rgba(255,255,255,0.25);border:1px solid rgba(226,232,240,0.3)">
+          <div class="font-medium">回忆</div>
+          <div class="text-xs text-gray-500">已可用</div>
+        </div>
+        <div class="p-3 rounded text-center opacity-50" style="background:rgba(255,255,255,0.15);border:1px solid rgba(226,232,240,0.2)">
+          <div class="font-medium">听写模式</div>
+          <div class="text-xs text-gray-400">即将推出</div>
+        </div>
+        <div class="p-3 rounded text-center opacity-50" style="background:rgba(255,255,255,0.15);border:1px solid rgba(226,232,240,0.2)">
+          <div class="font-medium">选择题</div>
+          <div class="text-xs text-gray-400">即将推出</div>
+        </div>
+        <div class="p-3 rounded text-center opacity-50" style="background:rgba(255,255,255,0.15);border:1px solid rgba(226,232,240,0.2)">
+          <div class="font-medium">拼写闯关</div>
+          <div class="text-xs text-gray-400">即将推出</div>
+        </div>
+        <div class="p-3 rounded text-center opacity-50" style="background:rgba(255,255,255,0.15);border:1px solid rgba(226,232,240,0.2)">
+          <div class="font-medium">词根词缀</div>
+          <div class="text-xs text-gray-400">规划中</div>
+        </div>
+        <div class="p-3 rounded text-center opacity-50" style="background:rgba(255,255,255,0.15);border:1px solid rgba(226,232,240,0.2)">
+          <div class="font-medium">完形填空</div>
+          <div class="text-xs text-gray-400">规划中</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-4">
+      <h3 class="text-lg font-semibold mb-4">智能复习</h3>
+      <div class="space-y-3">
+        <div class="flex items-center justify-between p-3 rounded opacity-50" style="background:rgba(255,255,255,0.15);border:1px solid rgba(226,232,240,0.2)">
+          <div>
+            <div class="font-medium">间隔复习算法</div>
+            <div class="text-sm text-gray-500">基于遗忘曲线自动安排复习</div>
+          </div>
+          <span class="text-xs text-gray-400">即将推出</span>
+        </div>
+        <div class="flex items-center justify-between p-3 rounded opacity-50" style="background:rgba(255,255,255,0.15);border:1px solid rgba(226,232,240,0.2)">
+          <div>
+            <div class="font-medium">快速复习</div>
+            <div class="text-sm text-gray-500">错词闪卡 / 今日回顾 / 随机抽查</div>
+          </div>
+          <span class="text-xs text-gray-400">即将推出</span>
+        </div>
+        <div class="flex items-center justify-between p-3 rounded opacity-50" style="background:rgba(255,255,255,0.15);border:1px solid rgba(226,232,240,0.2)">
+          <div>
+            <div class="font-medium">弱点分析</div>
+            <div class="text-sm text-gray-500">自动识别薄弱环节并推荐练习</div>
+          </div>
+          <span class="text-xs text-gray-400">规划中</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-4">
+      <h3 class="text-lg font-semibold mb-4">发音设置</h3>
+      <div class="space-y-3">
+        <div class="flex items-center justify-between p-3 rounded" style="background:rgba(255,255,255,0.25);border:1px solid rgba(226,232,240,0.3)">
+          <div>
+            <div class="font-medium">TTS 引擎</div>
+            <div class="text-sm text-gray-500">eSpeak-ng 离线引擎</div>
+          </div>
+          <span class="text-xs text-green-600">已启用</span>
+        </div>
+        <div class="p-3 rounded" style="background:rgba(255,255,255,0.25);border:1px solid rgba(226,232,240,0.3)">
+          <div class="flex items-center justify-between mb-2">
+            <div class="font-medium">口音切换</div>
+            <select class="input" style="max-width:120px" id="accentSelect" onchange="setAccent(this.value)">
+              <option value="en-us">美式英语</option>
+              <option value="en-gb">英式英语</option>
+            </select>
+          </div>
+          <div class="text-sm text-gray-500">选择美式或英式发音</div>
+        </div>
+        <div class="p-3 rounded" style="background:rgba(255,255,255,0.25);border:1px solid rgba(226,232,240,0.3)">
+          <div class="flex items-center justify-between mb-2">
+            <div class="font-medium">语速调节</div>
+            <span class="text-sm text-gray-500" id="rateValue">0.75x</span>
+          </div>
+          <input type="range" min="50" max="200" value="75" class="w-full" id="rateSlider" onchange="setSpeechRate(this.value)" oninput="$('rateValue').textContent=(this.value/100).toFixed(2)+'x'">
+          <div class="flex justify-between text-xs text-gray-400 mt-1">
+            <span>慢速</span>
+            <span>正常</span>
+            <span>快速</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between p-3 rounded" style="background:rgba(255,255,255,0.25);border:1px solid rgba(226,232,240,0.3)">
+          <div>
+            <div class="font-medium">自动朗读</div>
+            <div class="text-sm text-gray-500">切换单词时自动发音</div>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="autoReadToggle" class="w-4 h-4 accent-indigo-600" onchange="toggleAutoRead()">
+            <span class="text-sm" id="autoReadLabel">关闭</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-4">
+      <h3 class="text-lg font-semibold mb-4">词汇深度</h3>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="p-3 rounded text-center opacity-50" style="background:rgba(255,255,255,0.15);border:1px solid rgba(226,232,240,0.2)">
+          <div class="font-medium">词族关联</div>
+          <div class="text-xs text-gray-400">规划中</div>
+        </div>
+        <div class="p-3 rounded text-center opacity-50" style="background:rgba(255,255,255,0.15);border:1px solid rgba(226,232,240,0.2)">
+          <div class="font-medium">搭配词库</div>
+          <div class="text-xs text-gray-400">规划中</div>
+        </div>
+        <div class="p-3 rounded text-center opacity-50" style="background:rgba(255,255,255,0.15);border:1px solid rgba(226,232,240,0.2)">
+          <div class="font-medium">同义反义</div>
+          <div class="text-xs text-gray-400">规划中</div>
+        </div>
+        <div class="p-3 rounded text-center opacity-50" style="background:rgba(255,255,255,0.15);border:1px solid rgba(226,232,240,0.2)">
+          <div class="font-medium">词源故事</div>
+          <div class="text-xs text-gray-400">规划中</div>
+        </div>
+        <div class="p-3 rounded text-center opacity-50" style="background:rgba(255,255,255,0.15);border:1px solid rgba(226,232,240,0.2)">
+          <div class="font-medium">单词笔记</div>
+          <div class="text-xs text-gray-400">规划中</div>
+        </div>
+        <div class="p-3 rounded text-center opacity-50" style="background:rgba(255,255,255,0.15);border:1px solid rgba(226,232,240,0.2)">
+          <div class="font-medium">收藏夹</div>
+          <div class="text-xs text-gray-400">规划中</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-4">
+      <h3 class="text-lg font-semibold mb-4">效率工具</h3>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="p-3 rounded text-center opacity-50" style="background:rgba(255,255,255,0.15);border:1px solid rgba(226,232,240,0.2)">
+          <div class="font-medium">专注模式</div>
+          <div class="text-xs text-gray-400">规划中</div>
+        </div>
+        <div class="p-3 rounded text-center opacity-50" style="background:rgba(255,255,255,0.15);border:1px solid rgba(226,232,240,0.2)">
+          <div class="font-medium">番茄钟</div>
+          <div class="text-xs text-gray-400">规划中</div>
+        </div>
+        <div class="p-3 rounded text-center opacity-50" style="background:rgba(255,255,255,0.15);border:1px solid rgba(226,232,240,0.2)">
+          <div class="font-medium">快速复习</div>
+          <div class="text-xs text-gray-400">规划中</div>
+        </div>
+        <div class="p-3 rounded text-center opacity-50" style="background:rgba(255,255,255,0.15);border:1px solid rgba(226,232,240,0.2)">
+          <div class="font-medium">学习挑战</div>
+          <div class="text-xs text-gray-400">规划中</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-4">
+      <h3 class="text-lg font-semibold mb-4">成就系统</h3>
+      <div id="achievementList" class="space-y-3">
+        <p class="text-gray-400 text-sm">加载中...</p>
+      </div>
+    </div>
+
+    <div class="card mt-4">
+      <h3 class="text-lg font-semibold mb-4">显示设置</h3>
+      <div class="space-y-3">
+        <div class="p-3 rounded" style="background:rgba(255,255,255,0.25);border:1px solid rgba(226,232,240,0.3)">
+          <div class="flex items-center justify-between mb-2">
+            <div class="font-medium">字体大小</div>
+            <select class="input" style="max-width:120px" id="fontSizeSelect" onchange="setFontSize(this.value)">
+              <option value="14">小</option>
+              <option value="16" selected>中</option>
+              <option value="18">大</option>
+            </select>
+          </div>
+          <div class="text-sm text-gray-500">调整界面文字大小</div>
+        </div>
+        <div class="p-3 rounded" style="background:rgba(255,255,255,0.25);border:1px solid rgba(226,232,240,0.3)">
+          <div class="flex items-center justify-between mb-2">
+            <div class="font-medium">卡片样式</div>
+            <select class="input" style="max-width:120px" id="cardStyleSelect" onchange="setCardStyle(this.value)">
+              <option value="classic">经典</option>
+              <option value="modern">现代</option>
+              <option value="minimal">简约</option>
+            </select>
+          </div>
+          <div class="text-sm text-gray-500">选择单词卡片的显示样式</div>
+        </div>
+        <div class="p-3 rounded" style="background:rgba(255,255,255,0.25);border:1px solid rgba(226,232,240,0.3)">
+          <div class="flex items-center justify-between mb-2">
+            <div class="font-medium">背景主题</div>
+            <div class="flex gap-1">
+              <select class="input" style="max-width:100px" id="v27-theme-settings" onchange="setV27Theme(this.value)">
+                <option value="">默认</option><optgroup label="纸纹"><option value="paper-1">纸1</option><option value="paper-2">纸2</option><option value="paper-3">纸3</option><option value="paper-4">纸4</option><option value="paper-5">纸5</option><option value="paper-6">纸6</option></optgroup><optgroup label="竖版"><option value="portrait-1">竖1</option><option value="portrait-2">竖2</option><option value="portrait-3">竖3</option><option value="portrait-4">竖4</option><option value="portrait-5">竖5</option><option value="portrait-6">竖6</option><option value="portrait-7">竖7</option><option value="portrait-8">竖8</option><option value="portrait-9">竖9</option><option value="portrait-10">竖10</option><option value="portrait-11">竖11</option><option value="portrait-12">竖12</option><option value="portrait-13">竖13</option><option value="portrait-14">竖14</option></optgroup><optgroup label="纯色"><option value="solid-cream">奶油</option><option value="solid-paper">纸色</option><option value="solid-ivory">象牙</option><option value="solid-sand">沙色</option><option value="solid-mist">薄雾</option><option value="solid-stone">石色</option><option value="solid-clay">陶土</option><option value="solid-ash">灰烬</option></optgroup><optgroup label="渐变"><option value="grad-warm">暖</option><option value="grad-sunset">日落</option><option value="grad-forest">森林</option><option value="grad-ocean">海洋</option><option value="grad-mono">单色</option><option value="grad-paper">纸渐</option><option value="grad-mint">薄荷</option><option value="grad-rose">玫瑰</option></optgroup><option value="eink">墨水屏</option>
+              </select>
+              <button class="btn btn-ghost btn-sm" onclick="randomV27Theme()" style="font-size:14px"></button>
+            </div>
+          </div>
+          <div class="text-sm text-gray-500">37种背景主题，支持纸纹/纯色/渐变/墨水屏</div>
+        </div>
+        <div class="p-3 rounded" style="background:rgba(255,255,255,0.25);border:1px solid rgba(226,232,240,0.3)">
+          <div class="flex items-center justify-between mb-2">
+            <div class="font-medium">屏幕方向</div>
+            <div class="flex gap-1">
+              <select class="input" style="max-width:100px" id="orientationSelect">
+                <option value="auto">跟随系统</option>
+                <option value="portrait">竖屏</option>
+                <option value="landscape">横屏</option>
+              </select>
+              <button class="btn btn-primary btn-sm" onclick="applyOrientation()">应用</button>
+            </div>
+          </div>
+          <div class="text-sm text-gray-500">点击"应用"锁定屏幕方向（仅限移动端）</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-4">
+      <h3 class="text-lg font-semibold mb-4"> 数据同步</h3>
+      <div class="space-y-3">
+        <div class="p-3 rounded opacity-50" style="background:rgba(255,255,255,0.15);border:1px solid rgba(226,232,240,0.2)">
+          <div class="flex items-center justify-between">
+            <div><div class="font-medium">WebDAV 同步</div><div class="text-sm text-gray-500">坚果云 / NextCloud</div></div>
+            <span class="text-xs text-gray-400">规划中</span>
+          </div>
+        </div>
+        <div class="p-3 rounded opacity-50" style="background:rgba(255,255,255,0.15);border:1px solid rgba(226,232,240,0.2)">
+          <div class="flex items-center justify-between">
+            <div><div class="font-medium">QR 码分享</div><div class="text-sm text-gray-500">生成学习进度二维码</div></div>
+            <span class="text-xs text-gray-400">规划中</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-4">
+      <h3 class="text-lg font-semibold mb-4"> 自动备份</h3>
+      <div class="space-y-3">
+        <div class="p-3 rounded" style="background:rgba(255,255,255,0.25);border:1px solid rgba(226,232,240,0.3)">
+          <div class="flex items-center justify-between mb-2">
+            <div class="font-medium">自动备份</div>
+            <label class="checkbox-label">
+              <input type="checkbox" id="autoBackupEnabled" class="w-4 h-4 accent-indigo-600" onchange="toggleAutoBackup()">
+              <span class="text-sm" id="autoBackupLabel">关闭</span>
+            </label>
+          </div>
+          <div class="text-sm text-gray-500">每小时自动备份学习数据，保留最近7天</div>
+        </div>
+        <div class="p-3 rounded" style="background:rgba(255,255,255,0.25);border:1px solid rgba(226,232,240,0.3)">
+          <div class="flex items-center justify-between">
+            <div><div class="font-medium">备份状态</div><div class="text-sm text-gray-500" id="backupStatus">暂无备份</div></div>
+            <button class="btn btn-outline btn-sm" onclick="restoreFromBackup()">恢复备份</button>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="createManualBackup()">立即备份</button>
+      </div>
+    </div>
+
+    <div class="card mt-4">
+      <h3 class="text-lg font-semibold mb-4"> 数据管理</h3>
+      <div class="mb-4">
+        <div class="text-sm font-medium text-gray-500 mb-2">导出数据</div>
+        <div class="flex gap-2 flex-wrap">
+          <button class="btn btn-outline btn-sm" onclick="exportData()">JSON</button>
+          <button class="btn btn-outline btn-sm" onclick="exportCSV()">CSV</button>
+          <button class="btn btn-outline btn-sm" onclick="exportMarkdown()">Markdown</button>
+          <button class="btn btn-outline btn-sm" onclick="exportFavorites()">收藏 TXT</button>
+        </div>
+        <div class="text-xs text-gray-400 mt-1">文件保存在 Download 目录</div>
+      </div>
+      <div class="mb-4">
+        <div class="text-sm font-medium text-gray-500 mb-2">导入数据</div>
+        <div class="flex gap-2 flex-wrap">
+          <button class="btn btn-outline btn-sm" onclick="importData()">导入 JSON</button>
+          <button class="btn btn-outline btn-sm" onclick="importCSV()">导入 CSV</button>
+          <button class="btn btn-outline btn-sm" onclick="importMarkdown()">导入 Markdown</button>
+        </div>
+      </div>
+      <div class="border-t border-gray-100 pt-3">
+        <button class="btn btn-danger btn-sm" onclick="resetData()">重置所有数据</button>
+      </div>
+    </div>
+
+    <div class="card mt-4">
+      <h3 class="text-lg font-semibold mb-4"> 关于</h3>
+      <div class="space-y-2 text-sm text-gray-500">
+        <div>CET-6 词汇学习系统 v1.0</div>
+        <div>内置 eSpeak-ng 离线发音引擎</div>
+        <div>5023 个核心词汇</div>
+      </div>
+    </div>
+  </div>
+
+<div class="wd1-tabbar">
+  <button class="active" data-tab="memorize" onclick="switchTab('memorize')"><div class="img-i01 tb-icon"></div><span>背诵</span></button>
+  <button data-tab="recall" onclick="switchTab('recall')"><div class="img-i02 tb-icon"></div><span>练习</span></button>
+  <button data-tab="errors" onclick="switchTab('errors')"><div class="img-i08 tb-icon"></div><span>错词</span></button>
+  <button data-tab="overview" onclick="switchTab('overview')"><div class="img-i10 tb-icon"></div><span>词典</span></button>
+  <button data-tab="notes" onclick="switchTab('notes')"><div class="img-i11 tb-icon"></div><span>笔记</span></button>
+  <button data-tab="stats" onclick="switchTab('stats')"><div class="img-i21 tb-icon"></div><span>统计</span></button>
+  <button data-tab="settings" onclick="switchTab('settings')"><div class="img-i12 tb-icon"></div><span>设置</span></button>
+</div>
+
+<div id="wordDetailPopup" class="word-detail-overlay" onclick="closeWordDetail()">
+  <div class="word-detail-box" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between mb-4">
+      <div class="word-detail-word" id="wdWord"></div>
+      <button class="btn btn-ghost btn-sm" onclick="closeWordDetail()" style="font-size:18px">X</button>
+    </div>
+    <div class="word-detail-phonetic" id="wdPhonetic"></div>
+    <div class="word-detail-pos" id="wdPos"></div>
+    <div class="word-detail-def" id="wdDef"></div>
+    <div class="word-detail-example" id="wdExample"></div>
+    <div class="flex gap-2 flex-wrap">
+      <button class="btn btn-primary btn-sm" onclick="wdSpeak()"> 发音</button>
+      <button class="btn btn-outline btn-sm" id="wdFavBtn" onclick="wdToggleFav()"> 收藏</button>
+      <button class="btn btn-success btn-sm" onclick="wdMarkMastered()"> 已掌握</button>
+      <button class="btn btn-danger btn-sm" onclick="wdMarkWrong()"> 不认识</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastContainer"></div>
+
+<script>
+var EMBEDDED_VOCABULARY = [{"word":"abnormal","phonetic":"/æbˈnɔːml/","pos":"adj.","definition":"反常的；异常的","example":"The weather is abnormal."},{"word":"aboard","phonetic":"/əˈbɔːd/","pos":"adv.","definition":"在船/飞机上","example":"Welcome aboard!"}];
+</script>
+<script>window.$ = window.$ || function(id) { return document.getElementById(id); };
+</script>
+<script src="data/cet6-words.js"></script>
+<script src="js/app.js"></script>
+<script>window.$ = window.$ || function(id) { return document.getElementById(id); };</script>
+
+<script>
+var V27_THEMES=['paper-1','paper-2','paper-3','paper-4','paper-5','paper-6','portrait-1','portrait-2','portrait-3','portrait-4','portrait-5','portrait-6','portrait-7','portrait-8','portrait-9','portrait-10','portrait-11','portrait-12','portrait-13','portrait-14','solid-cream','solid-paper','solid-ivory','solid-sand','solid-mist','solid-stone','solid-clay','solid-ash','grad-warm','grad-sunset','grad-forest','grad-ocean','grad-mono','grad-paper','grad-mint','grad-rose','eink'];
+function setV27Theme(t){document.body.setAttribute('data-theme',t);localStorage.setItem('v27-bg',t);var s=document.getElementById('v27-theme-settings');if(s)s.value=t}
+function randomV27Theme(){setV27Theme(V27_THEMES[Math.floor(Math.random()*V27_THEMES.length)])}
+var _oriSelect=document.getElementById('orientationSelect');
+function applyOrientation(){if(!_oriSelect)return;var v=_oriSelect.value;if(v==='auto'){if(screen.orientation&&screen.orientation.unlock){screen.orientation.unlock();showToast('已解锁屏幕方向')}}else if(screen.orientation&&screen.orientation.lock){screen.orientation.lock(v).then(function(){showToast('已锁定为'+(v==='portrait'?'竖屏':'横屏'))}).catch(function(){showToast('当前环境不支持锁定屏幕方向')})}else{showToast('当前环境不支持锁定屏幕方向')};localStorage.setItem('cet6_orientation',v)}
+(function(){var s=localStorage.getItem('v27-bg');if(s){setV27Theme(s)}else{setV27Theme('paper-1')}var o=localStorage.getItem('cet6_orientation');if(o&&o!=='auto'&&screen.orientation&&screen.orientation.lock){screen.orientation.lock(o).catch(function(){})}if(_oriSelect&&o)_oriSelect.value=o})();
+</script>
+
+</body>
+</html>

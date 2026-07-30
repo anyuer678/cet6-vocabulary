@@ -1,0 +1,49 @@
+{
+  "name": "cet6-vocabulary",
+  "version": "1.1.0",
+  "description": "CET-6 Vocabulary Learning App",
+  "author": "CET-6 Learner",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable",
+    "build:installer": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.cet6.vocabulary",
+    "productName": "CET-6 词汇学习",
+    "directories": {
+      "output": "release"
+    },
+    "forceCodeSigning": false,
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "icon.ico",
+      "signAndEditExecutable": false
+    },
+    "compression": "maximum",
+    "portable": {
+      "artifactName": "CET-6词汇学习-便携版.exe"
+    },
+    "files": [
+      "main.js",
+      "preload.js"
+    ],
+    "extraResources": [
+      {
+        "from": "../www",
+        "to": "www",
+        "filter": ["**/*"]
+      }
+    ]
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "24.13.3"
+  }
+}
