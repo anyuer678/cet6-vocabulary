@@ -1,5 +1,8 @@
 # CET-6 词汇学习
 
+[![GitHub Pages](https://img.shields.io/badge/%F0%9F%8C%90-%E5%9C%A8%E7%BA%BF%E9%A2%84%E8%A7%88-2ea44f)](https://anyuer678.github.io/cet6-vocabulary/)
+> ⚠️ **在线预览功能受限**：TTS 离线发音引擎、语音识别、IndexedDB 持久化存储等功能在 GitHub Pages 静态环境下受限。建议下载安装包以获得完整体验。
+
 **英语六级词汇背诵系统** — 最终版
 
 包含 CET-6 考试大纲全部 5023 个单词，支持 Web、Windows、Android 三端。提供背诵、默写、回忆、选择题、错词本等多种学习模式，带完整动画、发音与彩色主题。
