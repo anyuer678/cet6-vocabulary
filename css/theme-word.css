@@ -1,0 +1,58 @@
+/* =========================================================
+ * 主题 — Word 普通版（植物标本馆）
+ * 每个单词都是一份标本
+ * 母题：植物图鉴、亚麻纸、苔绿、暖橘
+ * ========================================================= */
+
+[data-theme="word"] {
+  --primary: #5A6E4A;
+  --primary-dark: #3F4F33;
+  --primary-light: #8B9A6F;
+  --accent: #C8956A;
+  --accent-dark: #A8764A;
+  --accent-light: #E0B58E;
+  --tab-active: #4A5D3E;
+  --tab-active-bg: rgba(90, 110, 74, 0.08);
+  --rate-unknown-bg: #F5EFE0;
+  --rate-unknown-text: #6B6B5C;
+  --rate-vague-bg:    #D9C8A8;
+  --rate-vague-text:  #6B5A3F;
+  --rate-known-bg:    #5A6E4A;
+  --rate-known-text:  #FAF5E8;
+  --btn-primary-bg: #5A6E4A;
+  --btn-primary-text: #FAF5E8;
+  --btn-primary-hover: #3F4F33;
+  --link: #5A6E4A;
+  --font-display: var(--font-serif-en);
+  --font-heading: var(--font-serif-cn);
+  --font-body:    var(--font-serif-cn);
+  --font-meta:    var(--font-sans);
+  --font-num:     var(--font-serif-en);
+  --font-mono:    var(--font-mono);
+}
+
+[data-theme^="word-"] {
+  --primary: #5A6E4A;
+  --primary-dark: #3F4F33;
+  --primary-light: #8B9A6F;
+  --accent: #C8956A;
+  --tab-active: #4A5D3E;
+  --tab-active-bg: rgba(90, 110, 74, 0.08);
+  --btn-primary-bg: #5A6E4A;
+  --btn-primary-text: #FAF5E8;
+  --btn-primary-hover: #3F4F33;
+  --link: #5A6E4A;
+  --font-display: var(--font-serif-en);
+  --font-heading: var(--font-serif-cn);
+  --font-body: var(--font-serif-cn);
+  --font-meta: var(--font-sans);
+  --font-num: var(--font-serif-en);
+  --font-mono: var(--font-mono);
+}
+[data-theme="word-moss"],
+[data-theme="word-slate"] {
+  --text-primary: #e8e4dc;
+  --text-secondary: #b0ac9c;
+  --bg-card: rgba(30,32,28,0.88);
+  --border: #4a4840;
+}
