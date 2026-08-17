@@ -193,8 +193,9 @@ html,body{background:var(--bg,#faf8f2)!important;background-size:cover!important
           <div class="text-xs text-gray-400 mb-2">根据释义写出对应的单词</div>
           <div class="def-display" id="recallDef">---</div>
           <div class="phonetic-display mt-1" id="recallPhonetic">---</div>
-          <div class="mt-5" style="max-width:320px;margin:0 auto">
-            <input type="text" class="input text-center text-lg font-mono" style="width:100%;box-sizing:border-box" placeholder="请输入对应的单词..." id="recallInput" onkeydown="if(event.key==='Enter')checkRecall()" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+          <div class="mt-5 flex items-center gap-2" style="max-width:320px;margin:0 auto">
+            <input type="text" class="input text-center text-lg font-mono flex-1" placeholder="请输入对应的单词..." id="recallInput" onkeydown="if(event.key==='Enter')checkRecall()" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+            <button class="btn btn-outline btn-sm" onclick="startVoiceInput('recallInput')" id="btnVoiceRecall" style="padding:8px 10px"> </button>
           </div>
           <div class="mt-4" id="recallResult"></div>
         </div>
