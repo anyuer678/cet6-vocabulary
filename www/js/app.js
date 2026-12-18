@@ -130,6 +130,12 @@ var vocabulary = EMBEDDED_VOCABULARY, allWords = [];
         setTimeout(function() { t.remove(); }, 2800);
     }
 
+    /* 例句显示：有例句点词模块时渲染成可点的词，否则退回纯文本 */
+    function showExample(el, text) {
+        if (typeof setExampleText === 'function') setExampleText(el, text || '');
+        else el.textContent = text || '';
+    }
+
     function shuffle(arr) {
         var a = arr.slice();
         for (var i = a.length - 1; i > 0; i--) {
@@ -721,7 +727,7 @@ var vocabulary = EMBEDDED_VOCABULARY, allWords = [];
             $('phoneticDisplay').textContent = '';
             $('posDisplay').textContent = '';
             $('defDisplay').textContent = '请调整筛选条件';
-            $('exampleDisplay').textContent = '';
+            showExample($('exampleDisplay'), '');
             $('wordIndex').textContent = '0 / 0';
             $('memorizeProgress').style.width = '0%';
             return;
@@ -734,7 +740,7 @@ var vocabulary = EMBEDDED_VOCABULARY, allWords = [];
         $('phoneticDisplay').textContent = w.phonetic || '';
         $('posDisplay').textContent = w.pos || '';
         $('defDisplay').textContent = w.definition;
-        $('exampleDisplay').textContent = w.example || '';
+        showExample($('exampleDisplay'), w.example);
         $('defDisplay').style.display = defVisible ? 'block' : 'none';
         $('exampleDisplay').style.display = defVisible ? 'block' : 'none';
         $('wordIndex').textContent = (currentIndex + 1) + ' / ' + filteredWords.length;
@@ -1109,7 +1115,7 @@ var vocabulary = EMBEDDED_VOCABULARY, allWords = [];
         $('wdPos').textContent = w.pos || '';
         $('wdPos').style.display = w.pos ? 'inline-block' : 'none';
         $('wdDef').textContent = w.definition;
-        $('wdExample').textContent = w.example || '';
+        showExample($('wdExample'), w.example);
         $('wdExample').style.display = w.example ? 'block' : 'none';
         var isFav = favoriteWords.indexOf(w.word) !== -1;
         $('wdFavBtn').textContent = isFav ? '已收藏' : ' 收藏';
@@ -2415,7 +2421,7 @@ var vocabulary = EMBEDDED_VOCABULARY, allWords = [];
                 '<div class="text-sm text-gray-500">音标：' + (w.phonetic || '无') + '</div>' +
                 '<div class="text-sm text-gray-500">词性：' + (w.pos || '无') + '</div>' +
                 '<div class="text-sm text-gray-700 font-medium">释义：' + w.definition + '</div>' +
-                '<div class="text-sm text-gray-400 italic">例句：' + (w.example || '无') + '</div>' +
+                '<div class="text-sm text-gray-400 italic overview-example">例句：' + (w.example || '无') + '</div>' +
                 '<div class="flex gap-2 mt-2">' +
                 '<button class="btn btn-outline btn-sm" onclick="event.stopPropagation();overviewSelectedWord=\'' + w.word.replace(/'/g, "\\'") + '\';speakOverviewWord()">🔊 发音</button>' +
                 (masterSet[w.word] ? '' : '<button class="btn btn-success btn-sm" onclick="event.stopPropagation();markOverviewMastered(\'' + w.word.replace(/'/g, "\\'") + '\')"> 标记掌握</button>') +
@@ -2428,6 +2434,7 @@ var vocabulary = EMBEDDED_VOCABULARY, allWords = [];
             html += '<div id="overviewLoadMore" class="text-center py-4 text-gray-400 text-sm">滚动加载更多...</div>';
         }
         $('overviewList').innerHTML = html;
+        if (typeof tapRenderExamples === 'function') tapRenderExamples($('overviewList'));
         overviewSelectedWord = null;
     }
 

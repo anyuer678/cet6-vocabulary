@@ -799,3 +799,9 @@ background: rgba(99, 102, 241, 0.2);
 .img-i12 { background-image: url("../theme-images/img-i12.png"); }
 .img-i21 { background-image: url("../theme-images/img-i21.png"); }
 
+/* === 例句点词查义：例句里的六级词汇带虚线下划线，点一下即可查词 === */
+.tap-word { cursor: pointer; border-bottom: 1.5px dotted var(--primary); -webkit-tap-highlight-color: transparent; }
+.tap-word:active { background: rgba(90, 107, 58, 0.14); border-radius: 3px; }
+.tap-wrong { border-bottom-color: var(--danger); }
+.tap-mastered { border-bottom-color: var(--text-tertiary); }
+
