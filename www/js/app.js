@@ -191,6 +191,7 @@ var vocabulary = EMBEDDED_VOCABULARY, allWords = [];
         var history = JSON.parse(localStorage.getItem('cet6_daily_history') || '{}');
         history[new Date().toISOString().slice(0, 10)] = todayLearned;
         localStorage.setItem('cet6_daily_history', JSON.stringify(history));
+        if (typeof recordDailyMastered === 'function') recordDailyMastered();
     }
 
     function saveSettings() {
@@ -536,6 +537,7 @@ var vocabulary = EMBEDDED_VOCABULARY, allWords = [];
         document.body.classList.toggle('memorize-mode', tab === 'memorize');
 
         if (tab === 'stats') updateStats();
+        if (tab === 'stats' && typeof renderStudyReport === 'function') renderStudyReport();
         if (tab === 'errors') renderErrors();
         if (tab === 'overview') { initOverviewFilters(); renderOverview(); }
         if (tab === 'memorize') updateWordCard();

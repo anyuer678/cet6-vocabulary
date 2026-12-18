@@ -414,6 +414,18 @@ html,body{background:var(--bg,#faf8f2)!important;background-size:cover!important
         <button class="btn btn-primary btn-sm" id="vtStatsBtn" style="white-space:nowrap" onclick="vtOpen()">开始测评</button>
       </div>
     </div>
+    <div class="card mb-4" id="reportCard">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <h3 class="font-semibold">学习报告</h3>
+        <div class="flex gap-2">
+          <span class="filter-chip active" id="reportChipWeek" onclick="reportSetMode('week')">本周</span>
+          <span class="filter-chip" id="reportChipMonth" onclick="reportSetMode('month')">本月</span>
+        </div>
+      </div>
+      <div id="reportBody"></div>
+      <button class="btn btn-outline btn-sm mt-3" id="reportCardBtn" style="white-space:nowrap" onclick="reportToggleCard()">生成分享卡片</button>
+      <div id="reportCardBox" style="display:none"></div>
+    </div>
     <div class="card mb-4" id="checkinCard">
       <div class="flex items-center justify-between mb-3">
         <h3 class="font-semibold">每日打卡</h3>
@@ -1116,6 +1128,7 @@ var EMBEDDED_VOCABULARY = [{"word":"abnormal","phonetic":"/æbˈnɔːml/","pos":
 <script src="js/word-family.js"></script>
 <script src="js/vocab-test.js"></script>
 <script src="js/exam-countdown.js"></script>
+<script src="js/study-report.js"></script>
 <script>window.$ = window.$ || function(id) { return document.getElementById(id); };</script>
 
 <script>

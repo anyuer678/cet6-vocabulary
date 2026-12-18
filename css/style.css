@@ -844,3 +844,18 @@ background: rgba(99, 102, 241, 0.2);
 .exam-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .exam-date { flex: 1 1 100%; margin: 0; box-sizing: border-box; }
 
+/* === 学习报告 === */
+.report-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.report-cell { padding: 10px 4px; border-radius: var(--r-sm); background: rgba(90, 107, 58, 0.07); text-align: center; }
+.report-num { font-size: 22px; font-weight: 700; color: var(--primary-dark); line-height: 1.2; }
+.report-label { font-size: 11px; color: var(--text-secondary); }
+.report-cell .report-label { margin-top: 2px; }
+.report-chart { display: flex; align-items: stretch; gap: 2px; height: 104px; margin-top: 12px; }
+.report-col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.report-bar-wrap { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
+.report-bar { display: block; width: 72%; max-width: 22px; border-radius: 4px 4px 0 0; background: var(--primary); }
+.report-zero { background: rgba(125, 117, 102, 0.2); }
+.report-today .report-bar { background: var(--primary-dark); }
+.report-col .report-label { height: 14px; line-height: 14px; font-size: 10px; color: var(--text-tertiary); }
+.report-card-img { display: block; width: 100%; max-width: 400px; margin: 12px auto 10px; border-radius: var(--r-md); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12); }
+
