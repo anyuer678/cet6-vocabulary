@@ -1036,6 +1036,7 @@ html,body{background:var(--bg,#faf8f2)!important;background-size:cover!important
     <div class="word-detail-pos" id="wdPos"></div>
     <div class="word-detail-def" id="wdDef"></div>
     <div class="word-detail-example" id="wdExample"></div>
+    <div class="fam-block" id="wdFamily" style="display:none"></div>
     <div class="flex gap-2 flex-wrap">
       <button class="btn btn-primary btn-sm" onclick="wdSpeak()"> 发音</button>
       <button class="btn btn-outline btn-sm" id="wdFavBtn" onclick="wdToggleFav()"> 收藏</button>
@@ -1056,6 +1057,7 @@ var EMBEDDED_VOCABULARY = [{"word":"abnormal","phonetic":"/æbˈnɔːml/","pos":
 <script src="js/app.js"></script>
 <script src="js/literature.js"></script>
 <script src="js/example-tap.js"></script>
+<script src="js/word-family.js"></script>
 <script>window.$ = window.$ || function(id) { return document.getElementById(id); };</script>
 
 <script>

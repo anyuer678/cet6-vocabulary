@@ -1117,6 +1117,7 @@ var vocabulary = EMBEDDED_VOCABULARY, allWords = [];
         $('wdDef').textContent = w.definition;
         showExample($('wdExample'), w.example);
         $('wdExample').style.display = w.example ? 'block' : 'none';
+        if (typeof renderWordFamily === 'function') renderWordFamily(w.word);
         var isFav = favoriteWords.indexOf(w.word) !== -1;
         $('wdFavBtn').textContent = isFav ? '已收藏' : ' 收藏';
         $('wdFavBtn').className = isFav ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';

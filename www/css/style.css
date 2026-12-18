@@ -805,3 +805,14 @@ background: rgba(99, 102, 241, 0.2);
 .tap-wrong { border-bottom-color: var(--danger); }
 .tap-mastered { border-bottom-color: var(--text-tertiary); }
 
+/* === 词族关联：单词弹窗里的「同族词」标签 === */
+.fam-block { margin: 12px 0; padding-top: 10px; border-top: 1px dashed var(--border); }
+.fam-title { font-size: 12px; color: var(--text-tertiary); margin-bottom: 6px; }
+.fam-list { display: flex; flex-wrap: wrap; gap: 6px; max-height: 96px; overflow-y: auto; }
+.fam-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border: 1.5px solid var(--primary); border-radius: 9999px; background: rgba(90, 107, 58, 0.08); color: var(--primary-dark); font-size: 14px; font-family: Georgia, serif; line-height: 1.5; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+.fam-chip .fam-pos { font-size: 11px; color: var(--text-tertiary); font-family: inherit; }
+.fam-chip.fam-wrong { border-color: var(--danger); background: rgba(160, 74, 58, 0.08); color: var(--danger); }
+.fam-chip.fam-mastered { border-color: rgba(125, 117, 102, 0.45); border-style: dashed; background: transparent; color: var(--text-secondary); }
+.fam-chip.fam-current { background: var(--primary); color: #fff; cursor: default; }
+.fam-chip.fam-current .fam-pos { color: rgba(255, 255, 255, 0.8); }
+
