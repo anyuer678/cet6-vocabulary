@@ -6,6 +6,14 @@
 
 ---
 
+## [未发布]
+
+### 开发
+- 新增 `tools/` 本地验证工具：无头浏览器驱动 `cdp.js`、模拟模型接口 `mock-llm.js`、词形还原单测 `test-matcher.js`、回归冒烟场景 `scenes/smoke.js`
+- 新增 `docs/AUTO-FEATURES.md`：自动化开发的运行手册与台账
+
+---
+
 ## [v1.2.0] - 2026-12-19
 
 ### 新增

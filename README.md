@@ -64,6 +64,14 @@ npm install
 npm run dev
 ```
 
+### 本地验证工具
+```bash
+python -m http.server 8765 --bind 127.0.0.1      # 另开一个终端起本地静态服务
+node tools/test-matcher.js                        # 词形还原单测
+node tools/cdp.js tools/scenes/smoke.js           # 无头浏览器回归冒烟（需要 Chrome 或 Edge）
+```
+自动化开发的约定见 [`docs/AUTO-FEATURES.md`](docs/AUTO-FEATURES.md)。
+
 ## 构建
 
 ### 交互式构建
