@@ -1,0 +1,78 @@
+/* === 诗词页：书架 / 导入 / 阅读 === */
+
+/* 书架 */
+.lit-work { display: flex; align-items: center; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--border-light, #ede5d3); }
+.lit-work:last-child { border-bottom: none; }
+.lit-work-main { flex: 1; min-width: 0; cursor: pointer; }
+.lit-work-title { font-weight: 600; font-size: 15px; color: var(--text, #2e2b24); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lit-work-meta { font-size: 12px; color: var(--text-secondary, #7d7566); margin-top: 2px; }
+
+/* 导入表单 */
+.lit-field { margin-bottom: 14px; }
+.lit-label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 5px; color: var(--text, #2e2b24); }
+.lit-field .input, .lit-ai-panel .input { box-sizing: border-box; }
+.lit-hint { font-size: 12px; color: var(--text-tertiary, #a09888); margin-top: 4px; }
+.lit-ai-box { background: rgba(255, 255, 255, 0.25); border: 1px solid rgba(226, 232, 240, 0.3); border-radius: var(--r-md, 12px); padding: 12px; margin-bottom: 14px; }
+.lit-ai-head { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+.lit-ai-head .lit-label { margin-bottom: 0; }
+.lit-ai-panel { margin-top: 12px; }
+.lit-ai-panel .input { margin-bottom: 8px; }
+.lit-status-ok { color: var(--success, #5a6b3a); }
+.lit-status-no { color: var(--danger, #a04a3a); }
+
+/* 阅读页头部 */
+.lit-reader-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.lit-reader-title { flex: 1; min-width: 0; text-align: center; }
+.lit-reader-title .lit-title { font-weight: 600; font-size: 17px; color: var(--text, #2e2b24); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lit-reader-title .lit-author { font-size: 12px; color: var(--text-secondary, #7d7566); margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lit-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.lit-summary { font-size: 12px; color: var(--text-secondary, #7d7566); margin-bottom: 8px; }
+.lit-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 12px; color: var(--text-secondary, #7d7566); margin-bottom: 4px; }
+.lit-legend .lit-word { cursor: default; }
+
+/* 中英对照 */
+.lit-line { padding: 12px 0; border-bottom: 1px dashed var(--border, #e0d6c0); }
+.lit-line:last-child { border-bottom: none; }
+.lit-zh-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.lit-zh { flex: 1; min-width: 0; font-family: var(--font-serif-cn, "Noto Serif SC", "Songti SC", "SimSun", serif); font-size: 17px; line-height: 1.8; color: var(--text, #2e2b24); }
+.lit-speak { flex-shrink: 0; height: 24px; padding: 0 8px; font-size: 11px; font-weight: 400; color: var(--text-tertiary, #a09888); }
+.lit-en { font-family: var(--font-serif-en, Georgia, serif); font-size: 16px; line-height: 2.2; color: var(--text, #2e2b24); margin-top: 2px; }
+.lit-missing { font-family: var(--font-sans, sans-serif); font-size: 12px; color: var(--text-tertiary, #a09888); }
+
+.lit-line.lit-hide-en .lit-en { display: none; }
+.lit-line.lit-hide-en .lit-zh-row { cursor: pointer; }
+.lit-line.lit-hide-en .lit-zh { color: var(--text-secondary, #7d7566); }
+.lit-line.lit-hide-en.lit-reveal .lit-en { display: block; }
+.lit-line.lit-hide-en.lit-reveal .lit-zh { color: var(--text, #2e2b24); }
+
+/* 圈选：像用笔把六级词汇圈出来 */
+.lit-word {
+  display: inline-block;
+  padding: 0 6px;
+  margin: 0 1px;
+  border: 1.5px solid;
+  border-radius: 48% 52% 50% 50% / 62% 58% 64% 60%;
+  line-height: 1.3;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.12s, transform 0.12s;
+}
+.lit-word:active { transform: scale(1.05); }
+.lit-new { border-color: var(--primary, #5a6b3a); color: var(--primary-dark, #4a5a2e); background: rgba(90, 107, 58, 0.10); }
+.lit-wrong { border-color: var(--danger, #a04a3a); color: var(--danger, #a04a3a); background: rgba(160, 74, 58, 0.10); }
+.lit-mastered { border-color: rgba(125, 117, 102, 0.45); border-style: dashed; color: inherit; background: transparent; }
+.lit-fav { text-decoration: underline dotted; text-underline-offset: 3px; }
+.lit-quiet { padding: 0; margin: 0; border-color: transparent; background: transparent; cursor: default; }
+.lit-quiet:active { transform: none; }
+
+/* 词汇表 */
+.lit-vocab { max-height: 46vh; overflow-y: auto; border: 1px solid var(--border, #e0d6c0); border-radius: var(--r-md, 12px); margin-bottom: 12px; }
+.lit-vocab-row { cursor: pointer; }
+.lit-vocab-row:active { background: rgba(90, 107, 58, 0.07); }
+.lit-vocab-main { flex: 1; min-width: 0; }
+.lit-vocab-head { display: flex; align-items: center; gap: 6px; }
+.lit-vocab-pos { font-size: 11px; color: var(--warning-dark, #d97706); background: var(--warning-light, #fffbeb); padding: 0 6px; border-radius: 9999px; }
+.lit-vocab-count { font-size: 11px; color: var(--text-tertiary, #a09888); margin-left: auto; }
+.lit-dot-new { background: #b8b0a0; }
+.lit-dot-wrong { background: var(--danger, #a04a3a); }
+.lit-dot-mastered { background: var(--primary, #5a6b3a); }

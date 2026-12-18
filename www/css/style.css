@@ -783,3 +783,19 @@ background: rgba(99, 102, 241, 0.2);
   color: var(--primary-dark);
 }
 
+/* === 底栏图标 ===
+ * 图标类名原本定义在 preview-theme.css（本页未引用），这里只声明底栏用到的几个 */
+.img-i01, .img-i02, .img-i04, .img-i08, .img-i10, .img-i11, .img-i12, .img-i21 {
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+.img-i01 { background-image: url("../theme-images/img-i01.png"); }
+.img-i02 { background-image: url("../theme-images/img-i02.png"); }
+.img-i04 { background-image: url("../theme-images/img-i04.png"); }
+.img-i08 { background-image: url("../theme-images/img-i08.png"); }
+.img-i10 { background-image: url("../theme-images/img-i10.png"); }
+.img-i11 { background-image: url("../theme-images/img-i11.png"); }
+.img-i12 { background-image: url("../theme-images/img-i12.png"); }
+.img-i21 { background-image: url("../theme-images/img-i21.png"); }
+

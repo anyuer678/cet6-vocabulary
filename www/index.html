@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/mobile.css">
 <link rel="stylesheet" href="css/preview-components.css">
+<link rel="stylesheet" href="css/literature.css">
 <style>:root{--img-p1:url("theme-images/img-p1.png");--img-p2:url("theme-images/img-p2.png");--img-p3:url("theme-images/img-p3.png");--img-p4:url("theme-images/img-p4.png");--img-p5:url("theme-images/img-p5.png");--img-p6:url("theme-images/img-p6.png");--img-p7:url("theme-images/img-p7.jpg");--img-p8:url("theme-images/img-p8.jpg");--img-p9:url("theme-images/img-p9.jpg");--img-p10:url("theme-images/img-p10.jpg");--img-p11:url("theme-images/img-p11.jpg");--img-p12:url("theme-images/img-p12.jpg");--img-p13:url("theme-images/img-p13.jpg");--img-p14:url("theme-images/img-p14.jpg");--img-p15:url("theme-images/img-p15.jpg");--img-p16:url("theme-images/img-p16.jpg");--img-p17:url("theme-images/img-p17.jpg");--img-p18:url("theme-images/img-p18.jpg");--img-p19:url("theme-images/img-p19.jpg");--img-p20:url("theme-images/img-p20.jpg");--img-bg:transparent}body[data-theme="paper-1"]{--bg:var(--img-p1);--img-bg:var(--img-p1)}body[data-theme="paper-2"]{--bg:var(--img-p2);--img-bg:var(--img-p2)}body[data-theme="paper-3"]{--bg:var(--img-p3);--img-bg:var(--img-p3)}body[data-theme="paper-4"]{--bg:var(--img-p4);--img-bg:var(--img-p4)}body[data-theme="paper-5"]{--bg:var(--img-p5);--img-bg:var(--img-p5)}body[data-theme="paper-6"]{--bg:var(--img-p6);--img-bg:var(--img-p6)}body[data-theme="portrait-1"]{--bg:var(--img-p7);--img-bg:var(--img-p7)}body[data-theme="portrait-2"]{--bg:var(--img-p8);--img-bg:var(--img-p8)}body[data-theme="portrait-3"]{--bg:var(--img-p9);--img-bg:var(--img-p9)}body[data-theme="portrait-4"]{--bg:var(--img-p10);--img-bg:var(--img-p10)}body[data-theme="portrait-5"]{--bg:var(--img-p11);--img-bg:var(--img-p11)}body[data-theme="portrait-6"]{--bg:var(--img-p12);--img-bg:var(--img-p12)}body[data-theme="portrait-7"]{--bg:var(--img-p13);--img-bg:var(--img-p13)}body[data-theme="portrait-8"]{--bg:var(--img-p14);--img-bg:var(--img-p14)}body[data-theme="portrait-9"]{--bg:var(--img-p15);--img-bg:var(--img-p15)}body[data-theme="portrait-10"]{--bg:var(--img-p16);--img-bg:var(--img-p16)}body[data-theme="portrait-11"]{--bg:var(--img-p17);--img-bg:var(--img-p17)}body[data-theme="portrait-12"]{--bg:var(--img-p18);--img-bg:var(--img-p18)}body[data-theme="portrait-13"]{--bg:var(--img-p19);--img-bg:var(--img-p19)}body[data-theme="portrait-14"]{--bg:var(--img-p20);--img-bg:var(--img-p20)}body[data-theme^="solid-"]{--img-bg:none}body[data-theme^="grad-"]{--img-bg:none}body[data-theme="eink"]{--img-bg:none}body[data-theme="solid-cream"]{--bg:#faf6ed}body[data-theme="solid-paper"]{--bg:#f5efe1}body[data-theme="solid-ivory"]{--bg:#faf9f5}body[data-theme="solid-sand"]{--bg:#ede5d3}body[data-theme="solid-mist"]{--bg:#f0f4f8}body[data-theme="solid-stone"]{--bg:#f3f6f4}body[data-theme="solid-clay"]{--bg:#f5ebe0}body[data-theme="solid-ash"]{--bg:#e8e8e8}body[data-theme="grad-warm"]{--bg:linear-gradient(135deg,#f5efe1 0%,#ede5d3 50%,#f5efe1 100%)}body[data-theme="grad-sunset"]{--bg:linear-gradient(135deg,#faf6ed 0%,#f5e0c8 100%)}body[data-theme="grad-forest"]{--bg:linear-gradient(135deg,#f3f6f4 0%,#d8e4d4 100%)}body[data-theme="grad-ocean"]{--bg:linear-gradient(135deg,#f0f4f8 0%,#d8e0e8 100%)}body[data-theme="grad-mono"]{--bg:linear-gradient(135deg,#faf9f5 0%,#e8e8e8 100%)}body[data-theme="grad-paper"]{--bg:linear-gradient(180deg,#faf6ed 0%,#ede5d3 100%)}body[data-theme="grad-mint"]{--bg:linear-gradient(135deg,#faf6ed 0%,#d8e8e4 100%)}body[data-theme="grad-rose"]{--bg:linear-gradient(135deg,#faf6ed 0%,#f0d8d0 100%)}body[data-theme="eink"]{--bg:linear-gradient(135deg,#f0ede5 0%,#e8e4d8 50%,#f0ede5 100%)}
 html,body{background:var(--bg,#faf8f2)!important;background-size:cover!important;background-attachment:fixed!important}body[data-theme^="paper-"],body[data-theme^="portrait-"]{--bg:var(--img-bg)!important}
 .wd1{max-width:420px;margin:0 auto}
@@ -902,8 +903,99 @@ html,body{background:var(--bg,#faf8f2)!important;background-size:cover!important
     </div>
   </div>
 
+  <div id="literature" class="tab-content">
+    <div class="card">
+      <div id="litShelf">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-semibold">诗词书架 <span class="text-sm font-normal text-gray-400" id="litShelfCount"></span></h3>
+          <button class="btn btn-primary btn-sm" onclick="litOpenImport()">导入作品</button>
+        </div>
+        <div id="litShelfList"></div>
+      </div>
+
+      <div id="litImport" style="display:none">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-semibold">导入作品</h3>
+          <button class="btn btn-ghost btn-sm" onclick="litShowShelf()">返回书架</button>
+        </div>
+        <div class="lit-field">
+          <label class="lit-label" for="litTitle">标题</label>
+          <input type="text" class="input" id="litTitle" placeholder="如：静夜思" maxlength="60" autocomplete="off">
+        </div>
+        <div class="lit-field">
+          <label class="lit-label" for="litAuthor">作者（可选）</label>
+          <input type="text" class="input" id="litAuthor" placeholder="如：李白" maxlength="40" autocomplete="off">
+        </div>
+        <div class="lit-field">
+          <label class="lit-label" for="litZh">中文原文</label>
+          <textarea class="textarea" id="litZh" rows="7" placeholder="粘贴诗词或文学段落，一行一句；长段落会自动按句切分"></textarea>
+          <button class="btn btn-outline btn-sm mt-1" onclick="litPickFile()">选择 TXT 文件</button>
+        </div>
+        <div class="lit-field">
+          <label class="lit-label" for="litEn">英文译文（可选）</label>
+          <textarea class="textarea" id="litEn" rows="5" placeholder="已有译文可按行粘贴，一行对一行；留空则自动翻译"></textarea>
+        </div>
+        <div class="lit-ai-box">
+          <div class="lit-ai-head" onclick="litToggleAI()">
+            <span class="lit-label">翻译服务</span>
+            <span class="text-xs lit-status-no" id="litAiStatus">未配置</span>
+          </div>
+          <div class="lit-ai-panel" id="litAiPanel" style="display:none">
+            <select class="input" id="litAiPreset" onchange="litApplyPreset()"></select>
+            <input type="text" class="input" id="litAiUrl" placeholder="接口地址" autocomplete="off" oninput="litDetectPreset();litUpdateAIStatus()">
+            <input type="text" class="input" id="litAiModel" placeholder="模型名" autocomplete="off" oninput="litDetectPreset();litUpdateAIStatus()">
+            <input type="password" class="input" id="litAiKey" placeholder="API Key" autocomplete="off" oninput="litUpdateAIStatus()">
+            <div class="flex gap-2 mt-2">
+              <button class="btn btn-primary btn-sm" onclick="litSaveAI()">保存</button>
+              <button class="btn btn-outline btn-sm" onclick="litTestAI()">测试连接</button>
+            </div>
+            <div class="lit-hint">密钥只保存在本机浏览器，由浏览器直接发往所选服务商，不会进入备份或导出文件</div>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="litSubmitBtn" onclick="litSubmitImport()">翻译并保存</button>
+      </div>
+
+      <div id="litReader" style="display:none">
+        <div class="lit-reader-head">
+          <button class="btn btn-ghost btn-sm" onclick="litShowShelf()">返回</button>
+          <div class="lit-reader-title">
+            <div class="lit-title" id="litReadTitle"></div>
+            <div class="lit-author" id="litReadAuthor"></div>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="litRetranslateBtn" onclick="litRetranslate()">重新翻译</button>
+        </div>
+        <div class="lit-tools">
+          <span class="filter-chip" id="litChipHide" onclick="litToggle('hideEn')">隐藏译文</span>
+          <span class="filter-chip" id="litChipNew" onclick="litToggle('onlyNew')">只圈生词</span>
+          <span class="filter-chip" id="litChipVocab" onclick="litToggle('vocab')">词汇表</span>
+        </div>
+        <div class="lit-summary" id="litReadSummary"></div>
+        <div class="lit-legend">
+          <span><span class="lit-word lit-new">待学</span></span>
+          <span><span class="lit-word lit-wrong">错词</span></span>
+          <span><span class="lit-word lit-mastered">已掌握</span></span>
+        </div>
+        <div class="lit-vocab" id="litVocab" style="display:none"></div>
+        <div id="litLines"></div>
+        <div class="flex gap-2 flex-wrap mt-4">
+          <button class="btn btn-primary btn-sm" id="litStudyBtn" onclick="litStudy()">学习本文生词</button>
+          <button class="btn btn-outline btn-sm" onclick="litSpeakAll()">朗读全文</button>
+          <button class="btn btn-danger btn-sm" onclick="litDeleteWork(litCurrentId)">删除</button>
+        </div>
+      </div>
+
+      <div id="litProgress" style="display:none">
+        <div class="font-semibold mb-1">正在翻译</div>
+        <div class="text-sm text-gray-500" id="litProgressText">准备中…</div>
+        <div class="progress-bar mt-3"><div class="progress-fill" id="litProgressFill" style="width:0%"></div></div>
+        <button class="btn btn-outline btn-sm mt-4" onclick="litCancelTranslate()">取消</button>
+      </div>
+    </div>
+  </div>
+
 <div class="wd1-tabbar">
   <button class="active" data-tab="memorize" onclick="switchTab('memorize')"><div class="img-i01 tb-icon"></div><span>背诵</span></button>
+  <button data-tab="literature" onclick="switchTab('literature')"><div class="img-i04 tb-icon"></div><span>诗词</span></button>
   <button data-tab="recall" onclick="switchTab('recall')"><div class="img-i02 tb-icon"></div><span>练习</span></button>
   <button data-tab="errors" onclick="switchTab('errors')"><div class="img-i08 tb-icon"></div><span>错词</span></button>
   <button data-tab="overview" onclick="switchTab('overview')"><div class="img-i10 tb-icon"></div><span>词典</span></button>
@@ -940,6 +1032,7 @@ var EMBEDDED_VOCABULARY = [{"word":"abnormal","phonetic":"/æbˈnɔːml/","pos":
 </script>
 <script src="data/cet6-words.js"></script>
 <script src="js/app.js"></script>
+<script src="js/literature.js"></script>
 <script>window.$ = window.$ || function(id) { return document.getElementById(id); };</script>
 
 <script>
