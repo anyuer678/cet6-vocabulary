@@ -836,3 +836,11 @@ background: rgba(99, 102, 241, 0.2);
 .vt-up { color: var(--primary-dark); background: rgba(90, 107, 58, 0.12); }
 .vt-down { color: var(--danger); background: rgba(160, 74, 58, 0.08); }
 
+/* === 考试倒计时 === */
+.exam-bar { padding: 8px 10px; background: rgba(90, 107, 58, 0.06); border: 1px solid rgba(90, 107, 58, 0.15); border-radius: var(--r-sm); }
+.exam-days { font-size: 14px; font-weight: 600; color: var(--primary-dark); }
+.exam-days.exam-soon { color: var(--danger); }
+.exam-hint { font-size: 12px; color: var(--text-secondary); line-height: 1.6; margin-top: 2px; }
+.exam-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.exam-date { flex: 1 1 100%; margin: 0; box-sizing: border-box; }
+

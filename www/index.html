@@ -55,6 +55,20 @@ html,body{background:var(--bg,#faf8f2)!important;background-size:cover!important
         <span class="text-xs font-medium cursor-pointer" id="dailyGoalText" onclick="showTodayReview()">0/50</span>
         <span class="text-xs" id="dailyTrend"></span>
       </div>
+      <div id="examBar" class="exam-bar mb-3">
+        <div class="flex items-center gap-2">
+          <span class="exam-days" id="examDays"></span>
+          <button class="btn btn-ghost btn-sm" id="examEditBtn" style="white-space:nowrap" onclick="examToggleForm()">设置</button>
+        </div>
+        <div class="exam-hint" id="examHint"></div>
+        <div class="exam-form" id="examForm" style="display:none">
+          <input type="date" class="input exam-date" id="examDateInput">
+          <button class="btn btn-primary btn-sm" style="white-space:nowrap" onclick="examSave()">保存</button>
+          <button class="btn btn-outline btn-sm" style="white-space:nowrap" onclick="examQuick(30)">30 天后</button>
+          <button class="btn btn-outline btn-sm" style="white-space:nowrap" onclick="examQuick(180)">180 天后</button>
+          <button class="btn btn-ghost btn-sm" style="white-space:nowrap" onclick="examClear()">清除</button>
+        </div>
+      </div>
       <div class="flex gap-1 mb-3" style="flex-wrap:nowrap">
         <button class="btn btn-primary btn-sm flex-1" style="white-space:nowrap;min-width:0" onclick="speakWord()" ondblclick="event.preventDefault();showTtsDiagnostic()">发音</button>
         <button class="btn btn-outline btn-sm flex-1" style="white-space:nowrap;min-width:0" onclick="toggleWord()" id="btnToggleDef">隐藏释义</button>
@@ -1101,6 +1115,7 @@ var EMBEDDED_VOCABULARY = [{"word":"abnormal","phonetic":"/æbˈnɔːml/","pos":
 <script src="js/example-tap.js"></script>
 <script src="js/word-family.js"></script>
 <script src="js/vocab-test.js"></script>
+<script src="js/exam-countdown.js"></script>
 <script>window.$ = window.$ || function(id) { return document.getElementById(id); };</script>
 
 <script>
