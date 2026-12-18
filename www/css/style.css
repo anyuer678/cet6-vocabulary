@@ -816,3 +816,23 @@ background: rgba(99, 102, 241, 0.2);
 .fam-chip.fam-current { background: var(--primary); color: #fff; cursor: default; }
 .fam-chip.fam-current .fam-pos { color: rgba(255, 255, 255, 0.8); }
 
+/* === 词汇量测评 === */
+.vt-word { font-family: Georgia, serif; font-size: 30px; font-weight: 600; color: var(--text); word-break: break-all; text-align: center; }
+.vt-options { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.vt-option { display: block; width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: var(--r-md); background: rgba(255, 255, 255, 0.9); color: var(--text); font-size: 15px; line-height: 1.5; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.vt-option:disabled { cursor: default; opacity: 1; }
+.vt-option.vt-right { border-color: var(--success); background: rgba(90, 107, 58, 0.14); color: var(--primary-dark); }
+.vt-option.vt-wrong { border-color: var(--danger); background: rgba(160, 74, 58, 0.08); color: var(--danger); }
+.vt-est { font-size: 40px; font-weight: 700; color: var(--primary-dark); line-height: 1.3; }
+.vt-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 13px; }
+.vt-row-name { flex: none; width: 44px; color: var(--text-secondary); }
+.vt-row-num { flex: none; width: 38px; text-align: right; color: var(--text-secondary); }
+.vt-bar { flex: 1; height: 8px; border-radius: 9999px; background: rgba(125, 117, 102, 0.15); overflow: hidden; }
+.vt-fill { display: block; height: 100%; background: var(--primary); border-radius: 9999px; }
+.vt-history-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 13px; }
+.vt-history-time { flex: none; color: var(--text-tertiary); }
+.vt-history-est { flex: 1; }
+.vt-history-delta { flex: none; padding: 0 8px; border-radius: 9999px; }
+.vt-up { color: var(--primary-dark); background: rgba(90, 107, 58, 0.12); }
+.vt-down { color: var(--danger); background: rgba(160, 74, 58, 0.08); }
+

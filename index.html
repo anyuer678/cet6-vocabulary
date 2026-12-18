@@ -392,6 +392,15 @@ html,body{background:var(--bg,#faf8f2)!important;background-size:cover!important
       <div class="stat-card" onclick="showStatDetail('wrong')"><div class="stat-num" id="statWrong">0</div><div class="stat-label">错词数</div></div>
       <div class="stat-card" onclick="showStatDetail('time')"><div class="stat-num" id="statTime">0</div><div class="stat-label">学习时长(分钟)</div></div>
     </div>
+    <div class="card mb-4" id="vtStatsCard">
+      <div class="flex items-center justify-between gap-3">
+        <div style="flex:1">
+          <h3 class="font-semibold">词汇量测评</h3>
+          <div class="text-sm text-gray-500" id="vtStatsText">20 道四选一题，大约 3 分钟，估算你认识的六级词汇量</div>
+        </div>
+        <button class="btn btn-primary btn-sm" id="vtStatsBtn" style="white-space:nowrap" onclick="vtOpen()">开始测评</button>
+      </div>
+    </div>
     <div class="card mb-4" id="checkinCard">
       <div class="flex items-center justify-between mb-3">
         <h3 class="font-semibold">每日打卡</h3>
@@ -1015,6 +1024,40 @@ html,body{background:var(--bg,#faf8f2)!important;background-size:cover!important
     </div>
   </div>
 
+  <div id="vocabtest" class="tab-content">
+    <div class="flex items-center gap-2 mb-4">
+      <button class="btn btn-ghost btn-sm" id="vtBackBtn" onclick="vtBack()">返回</button>
+      <div class="font-semibold">词汇量测评</div>
+    </div>
+    <div id="vtHome">
+      <div class="card mb-4">
+        <div class="text-sm text-gray-500" style="line-height:1.8">从六级词库的基础、进阶、高难三个层里各抽几个词，四选一挑出正确的释义，共 20 题。拿不准的题请点「不认识」，估算会更准。</div>
+        <div id="vtLastResult"></div>
+        <button class="btn btn-primary mt-4" id="vtStartBtn" onclick="vtStart()">开始测评</button>
+      </div>
+      <div class="card" id="vtHistoryCard" style="display:none">
+        <h3 class="font-semibold mb-3">历史记录</h3>
+        <div id="vtHistory"></div>
+      </div>
+    </div>
+    <div id="vtQuiz" style="display:none">
+      <div class="flex items-center justify-between text-sm text-gray-500 mb-2"><span id="vtProgressText"></span><span id="vtLevelTag"></span></div>
+      <div class="progress-bar mb-4"><div class="progress-fill" id="vtProgressFill" style="width:0%"></div></div>
+      <div class="card">
+        <div class="flex items-center justify-center gap-3">
+          <div class="vt-word" id="vtWord"></div>
+          <button class="btn btn-ghost btn-sm" id="vtSpeakBtn" onclick="vtSpeak()"> 发音</button>
+        </div>
+        <div class="vt-options" id="vtOptions"></div>
+        <div class="flex gap-2 mt-3">
+          <button class="btn btn-outline btn-sm" id="vtUnknownBtn" onclick="vtUnknown()">不认识</button>
+          <button class="btn btn-primary btn-sm" id="vtNextBtn" onclick="vtNext()" style="display:none">下一题</button>
+        </div>
+      </div>
+    </div>
+    <div id="vtResult" style="display:none"></div>
+  </div>
+
 <div class="wd1-tabbar">
   <button class="active" data-tab="memorize" onclick="switchTab('memorize')"><div class="img-i01 tb-icon"></div><span>背诵</span></button>
   <button data-tab="literature" onclick="switchTab('literature')"><div class="img-i04 tb-icon"></div><span>诗词</span></button>
@@ -1058,6 +1101,7 @@ var EMBEDDED_VOCABULARY = [{"word":"abnormal","phonetic":"/æbˈnɔːml/","pos":
 <script src="js/literature.js"></script>
 <script src="js/example-tap.js"></script>
 <script src="js/word-family.js"></script>
+<script src="js/vocab-test.js"></script>
 <script>window.$ = window.$ || function(id) { return document.getElementById(id); };</script>
 
 <script>
