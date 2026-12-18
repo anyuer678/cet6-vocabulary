@@ -76,3 +76,28 @@
 .lit-dot-new { background: #b8b0a0; }
 .lit-dot-wrong { background: var(--danger, #a04a3a); }
 .lit-dot-mastered { background: var(--primary, #5a6b3a); }
+
+/* 填空练习 */
+.lit-blank {
+  display: inline-block;
+  height: 1.6em;
+  min-width: 4ch;
+  padding: 0 4px;
+  margin: 0 1px;
+  border: none;
+  border-bottom: 2px solid var(--primary, #5a6b3a);
+  border-radius: 6px 6px 0 0;
+  background: rgba(90, 107, 58, 0.08);
+  color: var(--primary-dark, #4a5a2e);
+  font: inherit;
+  line-height: 1.6em;
+  text-align: center;
+  vertical-align: baseline;
+  outline: none;
+}
+.lit-blank:focus { background: rgba(90, 107, 58, 0.16); }
+.lit-blank.ok { border-bottom-color: var(--success, #5a6e4a); background: rgba(90, 107, 58, 0.12); color: var(--text, #2e2b24); }
+.lit-blank.bad { border-bottom-color: var(--danger, #a04a3a); background: rgba(160, 74, 58, 0.08); color: var(--danger, #a04a3a); }
+.lit-blank-fix { display: inline-block; margin: 0 2px 0 4px; padding: 0 6px; border: 1px dashed var(--danger, #a04a3a); border-radius: 9999px; color: var(--danger, #a04a3a); line-height: 1.5; cursor: pointer; }
+.lit-blank-form { border-color: var(--success, #5a6e4a); color: var(--success, #5a6e4a); cursor: default; }
+.lit-cloze-review { margin-top: 12px; padding: 8px 12px; border: 1px solid var(--border, #e0d6c0); border-radius: var(--r-md, 12px); }

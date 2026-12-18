@@ -511,9 +511,11 @@ function renderLiterature() {
     $('litImport').style.display = litView === 'import' ? '' : 'none';
     $('litReader').style.display = litView === 'read' ? '' : 'none';
     $('litProgress').style.display = litView === 'job' ? '' : 'none';
+    $('litCloze').style.display = litView === 'cloze' ? '' : 'none';
     if (litView === 'shelf') litRenderShelf();
     else if (litView === 'import') litRenderImport();
     else if (litView === 'read') litRenderReader();
+    else if (litView === 'cloze') litRenderCloze();
 }
 
 function litWorkRow(work) {
@@ -827,6 +829,169 @@ function litSpeakAll() {
     speakWord(text.join(' '));
 }
 
+/* ---------- 填空练习：把译文里的六级词挖空，拼写填回 ---------- */
+
+var litClozeDone = false;
+var litClozeHint = false;
+
+/* 有六级词可挖的译文行号；开了「只圈生词」时已掌握的词不挖 */
+function litClozeLines(work) {
+    var out = [], re = new RegExp(LIT_TOKEN_RE.source, 'g');
+    for (var i = 0; i < work.zh.length; i++) {
+        if (!work.en[i]) continue;
+        re.lastIndex = 0;
+        var m;
+        while ((m = re.exec(work.en[i])) !== null) {
+            if (litClozeIsBlank(m[0])) { out.push(i); break; }
+        }
+    }
+    return out;
+}
+
+function litClozeIsBlank(token) {
+    var lemma = litLemma(token);
+    return !!lemma && !(litOpts.onlyNew && litStatus(lemma) === 'mastered');
+}
+
+function litClozeNorm(text) {
+    return String(text || '').trim().toLowerCase().replace(/[\u2018\u2019]/g, "'");
+}
+
+function litOpenCloze() {
+    var work = litFind(litCurrentId);
+    if (!work || litJob) return;
+    if (!litClozeLines(work).length) { showToast('本文还没有可填空的六级词汇，请先翻译', 'info'); return; }
+    litClozeDone = false;
+    litView = 'cloze';
+    renderLiterature();
+    window.scrollTo(0, 0);
+}
+
+function litCloseCloze() {
+    litView = 'read';
+    renderLiterature();
+    window.scrollTo(0, 0);
+}
+
+function litClozeRedo() {
+    litClozeDone = false;
+    // 先清掉已填的内容，否则重绘时会原样保留
+    $('litClozeLines').innerHTML = '';
+    litRenderCloze();
+}
+
+function litClozeToggleHint() {
+    litClozeHint = !litClozeHint;
+    litRenderCloze();
+}
+
+function litClozeCheck() {
+    if (litClozeDone) return;
+    litClozeGrade(true);
+}
+
+function litClozeBlank(lemma, surface, value) {
+    var input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'lit-blank';
+    input.setAttribute('data-lemma', lemma);
+    input.setAttribute('data-answer', surface);
+    input.setAttribute('autocomplete', 'off');
+    input.setAttribute('autocapitalize', 'off');
+    input.setAttribute('autocorrect', 'off');
+    input.setAttribute('spellcheck', 'false');
+    input.maxLength = surface.length + 6;
+    input.style.width = Math.max(4, surface.length + 2) + 'ch';
+    if (litClozeHint) input.placeholder = surface.charAt(0) + '\u2026';
+    if (value) input.value = value;
+    return input;
+}
+
+function litClozeAppendBlanks(container, text, typed) {
+    var re = new RegExp(LIT_TOKEN_RE.source, 'g'), m, last = 0;
+    while ((m = re.exec(text)) !== null) {
+        if (m.index > last) container.appendChild(document.createTextNode(text.slice(last, m.index)));
+        if (litClozeIsBlank(m[0])) container.appendChild(litClozeBlank(litLemma(m[0]), m[0], typed.length ? typed.shift() : ''));
+        else container.appendChild(document.createTextNode(m[0]));
+        last = re.lastIndex;
+    }
+    if (last < text.length) container.appendChild(document.createTextNode(text.slice(last)));
+}
+
+function litRenderCloze() {
+    var work = litFind(litCurrentId);
+    if (!work) { litView = 'shelf'; renderLiterature(); return; }
+    var box = $('litClozeLines'), i;
+    // 重绘前记住已经输入的内容
+    var old = box.querySelectorAll('.lit-blank'), typed = [];
+    for (i = 0; i < old.length; i++) typed.push(old[i].value);
+    box.innerHTML = '';
+    var lines = litClozeLines(work);
+    for (i = 0; i < lines.length; i++) {
+        var line = litEl('div', 'lit-line');
+        line.appendChild(litEl('div', 'lit-zh', work.zh[lines[i]]));
+        var en = litEl('div', 'lit-en');
+        litClozeAppendBlanks(en, work.en[lines[i]], typed);
+        line.appendChild(en);
+        box.appendChild(line);
+    }
+    var inputs = box.querySelectorAll('.lit-blank'), total = inputs.length, j;
+    for (j = 0; j < total; j++) inputs[j].setAttribute('data-idx', j);
+    $('litClozeTitle').textContent = '填空练习';
+    $('litClozeSummary').textContent = '《' + work.title + '》 · ' + lines.length + ' 句 · ' + total + ' 个空';
+    litSetChip('litChipHint', litClozeHint, '首字母提示');
+    $('litClozeCheck').style.display = litClozeDone ? 'none' : '';
+    $('litClozeRedo').style.display = litClozeDone ? '' : 'none';
+    $('litClozeReview').style.display = 'none';
+    $('litClozeReview').innerHTML = '';
+    // 从别的标签页切回来时批改结果还在
+    if (litClozeDone) litClozeGrade(false);
+}
+
+/* record 为真时把答错的词记进错词本 */
+function litClozeGrade(record) {
+    var inputs = document.querySelectorAll('#litCloze .lit-blank');
+    var ok = 0, wrong = [], i, input, want, lemma, got, fix;
+    for (i = 0; i < inputs.length; i++) {
+        input = inputs[i];
+        input.readOnly = true;
+        want = input.getAttribute('data-answer');
+        lemma = input.getAttribute('data-lemma');
+        got = litClozeNorm(input.value);
+        if (got && got === litClozeNorm(want)) {
+            ok++;
+            input.className = 'lit-blank ok';
+        } else if (got && got === lemma) {
+            // 填的是原形：算对，但提示这一句用的是变形
+            ok++;
+            input.className = 'lit-blank ok';
+            input.parentNode.insertBefore(litEl('span', 'lit-blank-fix lit-blank-form', '此处用 ' + want), input.nextSibling);
+        } else {
+            input.className = 'lit-blank bad';
+            fix = litEl('span', 'lit-blank-fix', want);
+            fix.onclick = (function(word) { return function() { showWordDetail(word); }; })(lemma);
+            input.parentNode.insertBefore(fix, input.nextSibling);
+            if (wrong.indexOf(lemma) === -1) wrong.push(lemma);
+            if (record && litWordIndex[lemma]) addErrorWord(litWordIndex[lemma]);
+        }
+    }
+    $('litClozeSummary').textContent = '《' + (litFind(litCurrentId) || {}).title + '》 · 答对 ' + ok + ' / ' + inputs.length;
+    var review = $('litClozeReview');
+    review.innerHTML = '';
+    if (wrong.length) {
+        review.appendChild(litEl('div', 'font-medium mb-2', '答错的词（已加入错词本）'));
+        for (i = 0; i < wrong.length; i++) review.appendChild(litVocabRow({ word: wrong[i], entry: litWordIndex[wrong[i]], count: 1, status: litStatus(wrong[i]) }));
+    }
+    review.style.display = wrong.length ? '' : 'none';
+    litClozeDone = true;
+    $('litClozeCheck').style.display = 'none';
+    $('litClozeRedo').style.display = '';
+    if (record) {
+        updateStats();
+        showToast(ok === inputs.length ? '全部答对' : '答对 ' + ok + ' / ' + inputs.length + (wrong.length ? '，' + wrong.length + ' 个词已加入错词本' : ''), ok === inputs.length ? 'success' : 'info');
+    }
+}
+
 /* ---------- 初始化 ---------- */
 
 function litInit() {
@@ -849,6 +1014,17 @@ function litInit() {
     litDetectPreset();
     litUpdateAIStatus();
     $('litLines').addEventListener('click', litOnLinesClick);
+    // 填空里按回车跳到下一空，最后一空直接批改
+    $('litClozeLines').addEventListener('keydown', function(e) {
+        var inputs, i, idx = -1;
+        if (e.key !== 'Enter' || litClozeDone) return;
+        inputs = this.querySelectorAll('.lit-blank');
+        for (i = 0; i < inputs.length; i++) if (inputs[i] === e.target) idx = i;
+        if (idx === -1) return;
+        e.preventDefault();
+        if (idx + 1 < inputs.length) inputs[idx + 1].focus();
+        else litClozeCheck();
+    });
 }
 
 litBuildIndex();

@@ -980,6 +980,7 @@ html,body{background:var(--bg,#faf8f2)!important;background-size:cover!important
         <div id="litLines"></div>
         <div class="flex gap-2 flex-wrap mt-4">
           <button class="btn btn-primary btn-sm" id="litStudyBtn" onclick="litStudy()">学习本文生词</button>
+          <button class="btn btn-outline btn-sm" id="litClozeBtn" onclick="litOpenCloze()">填空练习</button>
           <button class="btn btn-outline btn-sm" onclick="litSpeakAll()">朗读全文</button>
           <button class="btn btn-danger btn-sm" onclick="litDeleteWork(litCurrentId)">删除</button>
         </div>
@@ -990,6 +991,26 @@ html,body{background:var(--bg,#faf8f2)!important;background-size:cover!important
         <div class="text-sm text-gray-500" id="litProgressText">准备中…</div>
         <div class="progress-bar mt-3"><div class="progress-fill" id="litProgressFill" style="width:0%"></div></div>
         <button class="btn btn-outline btn-sm mt-4" onclick="litCancelTranslate()">取消</button>
+      </div>
+
+      <div id="litCloze" style="display:none">
+        <div class="lit-reader-head">
+          <button class="btn btn-ghost btn-sm" id="litClozeBack" onclick="litCloseCloze()">返回</button>
+          <div class="lit-reader-title">
+            <div class="lit-title" id="litClozeTitle"></div>
+            <div class="lit-author" id="litClozeSummary"></div>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="litClozeRedo" onclick="litClozeRedo()" style="display:none">重做</button>
+        </div>
+        <div class="lit-tools">
+          <span class="filter-chip" id="litChipHint" onclick="litClozeToggleHint()">首字母提示</span>
+        </div>
+        <div class="lit-hint">照着中文句子，把译文里空出来的六级词拼写回去；键盘上的回车键跳到下一空</div>
+        <div id="litClozeLines"></div>
+        <div class="lit-cloze-review" id="litClozeReview" style="display:none"></div>
+        <div class="flex gap-2 flex-wrap mt-4">
+          <button class="btn btn-primary btn-sm" id="litClozeCheck" onclick="litClozeCheck()">检查答案</button>
+        </div>
       </div>
     </div>
   </div>
