@@ -592,6 +592,11 @@ html,body{background:var(--bg,#faf8f2)!important;background-size:cover!important
         <h3 class="text-lg font-semibold">单词笔记</h3>
         <span class="text-sm text-gray-400" id="notesCount">0 条笔记</span>
       </div>
+      <div class="flex items-center gap-2 flex-wrap mb-3">
+        <button class="btn btn-outline btn-sm" id="notesExportBtn" onclick="notesBackupExport()">导出笔记</button>
+        <button class="btn btn-outline btn-sm" id="notesImportBtn" onclick="notesBackupPick()">导入备份</button>
+        <input type="file" id="notesBackupInput" accept=".json,application/json" style="display:none" onchange="notesBackupPicked(event)">
+      </div>
       <div class="mb-4">
         <input type="text" class="input w-full" placeholder="搜索单词或笔记内容..." id="notesSearch" oninput="renderNotesList()">
       </div>
@@ -1210,6 +1215,7 @@ var EMBEDDED_VOCABULARY = [{"word":"abnormal","phonetic":"/æbˈnɔːml/","pos":
 <script src="js/print-list.js"></script>
 <script src="js/list-export.js"></script>
 <script src="js/lit-backup.js"></script>
+  <script src="js/notes-backup.js"></script>
 <script src="js/accent-color.js"></script>
 <script src="js/today-word.js"></script>
 <script>window.$ = window.$ || function(id) { return document.getElementById(id); };</script>
