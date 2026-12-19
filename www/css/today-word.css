@@ -64,3 +64,17 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+.today-word-swap {
+  padding: 0 6px;
+  font-size: 11px;
+  line-height: 18px;
+  color: var(--primary-dark);
+  background: transparent;
+  border: 1px solid rgba(var(--accent-rgb, 90, 107, 58), 0.35);
+  border-radius: var(--r-sm);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.today-word-swap:active {
+  background: rgba(var(--accent-rgb, 90, 107, 58), 0.13);
+}

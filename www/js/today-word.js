@@ -18,7 +18,7 @@ function todayWordDayNumber(d) {
     return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
 }
 
-function todayWordPickDate(words, mastered, dayNumber, dateKey) {
+function todayWordPickDate(words, mastered, dayNumber, dateKey, offset) {
     if (!words || !words.length) {
         todayWordCurrent = null;
         return null;
@@ -33,7 +33,7 @@ function todayWordPickDate(words, mastered, dayNumber, dateKey) {
         if (item && item.word && !done[item.word]) pool.push(item);
     }
     if (!pool.length) pool = words;
-    var idx = ((dayNumber % pool.length) + pool.length) % pool.length;
+    var idx = (((dayNumber + (offset || 0)) % pool.length) + pool.length) % pool.length;
     todayWordCurrent = pool[idx];
     var bar = $('todayWordBar');
     if (bar) {
@@ -47,10 +47,33 @@ function todayWordPickDate(words, mastered, dayNumber, dateKey) {
     return todayWordCurrent;
 }
 
-/* 按日期选词：优先从还没掌握的词里按天轮换，全部掌握后从整个词库轮换 */
+/* 本机记当天手动换了几个词：{date: 'YYYY-MM-DD', count: N}，换天即失效 */
+var TODAY_WORD_SWAP_KEY = 'cet6_today_word_swap';
+
+function todayWordSwapRead(dateKey) {
+    try {
+        var raw = localStorage.getItem(TODAY_WORD_SWAP_KEY);
+        if (!raw) return 0;
+        var saved = JSON.parse(raw);
+        if (!saved || saved.date !== dateKey) return 0;
+        var n = parseInt(saved.count, 10);
+        return (isFinite(n) && n > 0) ? n : 0;
+    } catch (e) {
+        return 0;
+    }
+}
+
+function todayWordSwapSave(dateKey, count) {
+    try {
+        localStorage.setItem(TODAY_WORD_SWAP_KEY, JSON.stringify({ date: dateKey, count: count }));
+    } catch (e) {}
+}
+
+/* 按日期选词：优先从还没掌握的词里按天轮换，全部掌握后从整个词库轮换；当天手动换过则顺延 */
 function todayWordPick(words, mastered, date) {
     var d = date || new Date();
-    return todayWordPickDate(words, mastered, todayWordDayNumber(d), todayWordDateKey(d));
+    var key = todayWordDateKey(d);
+    return todayWordPickDate(words, mastered, todayWordDayNumber(d), key, todayWordSwapRead(key));
 }
 
 function renderTodayWord(date) {
@@ -67,6 +90,18 @@ function renderTodayWord(date) {
 function todayWordOpen() {
     if (todayWordCurrent && todayWordCurrent.word && typeof showWordDetail === 'function') {
         showWordDetail(todayWordCurrent.word);
+    }
+}
+
+/* 「换一个」：当天顺延到词池里的下一个词，并记下次数，同一天刷新不变 */
+function todayWordSwap() {
+    if (typeof vocabulary === 'undefined' || !vocabulary || !vocabulary.length) return;
+    var d = new Date();
+    var key = todayWordDateKey(d);
+    todayWordSwapSave(key, todayWordSwapRead(key) + 1);
+    renderTodayWord(d);
+    if (todayWordCurrent && todayWordCurrent.word && typeof showToast === 'function') {
+        showToast('已换到 ' + todayWordCurrent.word, 'info');
     }
 }
 
