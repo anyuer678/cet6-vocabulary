@@ -72,7 +72,7 @@ module.exports = async a => {
   // 6. 重新进入默写模式清单为空并隐藏
   await a.ev("spellModeRoundWrong = ['apple']; spellModeRenderRoundList(); true");
   const manual = await a.ev("document.getElementById('spellRoundList').children.length");
-  a.check('手动写入错词渲染后显示', manual === 2);
+  a.check('手动写入错词渲染后显示', manual === 3);
   await a.ev("switchTab('recall'); openSpellMode(); true");
   await a.sleep(150);
   const reopen = await a.ev("JSON.stringify({ display: document.getElementById('spellRoundList').style.display, children: document.getElementById('spellRoundList').children.length, list: spellModeRoundWrong.length })");

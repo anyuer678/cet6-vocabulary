@@ -89,6 +89,33 @@ function spellModeRenderRoundList() {
         })(spellModeRoundWrong[i]);
         el.appendChild(btn);
     }
+    var favBtn = document.createElement('button');
+    favBtn.type = 'button';
+    favBtn.className = 'spell-round-fav';
+    favBtn.textContent = '全部收藏';
+    favBtn.disabled = spellModeRoundUnfav().length === 0;
+    favBtn.addEventListener('click', spellModeFavoriteRound);
+    el.appendChild(favBtn);
+}
+
+function spellModeRoundUnfav() {
+    var out = [], i;
+    for (i = 0; i < spellModeRoundWrong.length; i++) {
+        if (favoriteWords.indexOf(spellModeRoundWrong[i]) === -1) out.push(spellModeRoundWrong[i]);
+    }
+    return out;
+}
+
+function spellModeFavoriteRound() {
+    var todo = spellModeRoundUnfav(), i;
+    if (!todo.length) {
+        showToast('本轮错词都已收藏', 'info');
+        return;
+    }
+    for (i = 0; i < todo.length; i++) favoriteWords.push(todo[i]);
+    if (typeof saveData === 'function') saveData();
+    showToast('已收藏本轮错词 ' + todo.length + ' 个', 'success');
+    spellModeRenderRoundList();
 }
 
 function spellModeRenderScope() {

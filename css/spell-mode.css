@@ -70,3 +70,26 @@
     border-color: var(--primary);
     color: var(--primary);
 }
+.spell-round-fav {
+    background: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: var(--r-sm);
+    color: #fff;
+    padding: 3px 9px;
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.spell-round-fav:disabled {
+    background: var(--card);
+    border-color: var(--border);
+    color: var(--text-secondary);
+    cursor: default;
+}
+
+html[data-color-mode="dark"] .spell-round-fav:not(:disabled) {
+    background: #56683a;
+    border-color: #56683a;
+}
