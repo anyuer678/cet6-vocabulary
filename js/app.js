@@ -1696,6 +1696,7 @@ var vocabulary = EMBEDDED_VOCABULARY, allWords = [];
                 todayMastered++;
                 saveData();
             }
+            if (typeof spellModeRecord === 'function') spellModeRecord(true);
             showToast('拼写正确！', 'success');
             $('spellCorrect').style.display = 'block';
             $('spellCorrect').textContent = spellWord.word;
@@ -1704,6 +1705,7 @@ var vocabulary = EMBEDDED_VOCABULARY, allWords = [];
             $('spellCorrect').style.display = 'block';
             $('spellCorrect').textContent = spellWord.word;
             addErrorWord(spellWord);
+            if (typeof spellModeRecord === 'function') spellModeRecord(false);
             showToast('拼写错误，已加入错词本', 'error');
         }
     }

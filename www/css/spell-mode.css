@@ -1,0 +1,27 @@
+.spell-mode-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.spell-mode-head h3 {
+    margin-bottom: 0;
+}
+
+.spell-mode-head .btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.spell-mode-stats {
+    font-size: 13px;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    padding: 6px 10px;
+    margin-bottom: 12px;
+    text-align: center;
+}
