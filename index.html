@@ -363,6 +363,7 @@ html,body{background:var(--bg,#faf8f2)!important;background-size:cover!important
               <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setOverviewStatus('mastered',this)">已掌握</span>
               <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setOverviewStatus('wrong',this)">错词</span>
               <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setOverviewStatus('favorite',this)">已收藏</span>
+              <span class="cursor-pointer px-3 py-1.5 rounded-full text-sm font-medium" style="background:rgba(255,255,255,0.3);border:1px solid var(--border)" onclick="setOverviewStatus('recent',this)">最近查看</span>
             </div>
           </div>
           <div class="mb-2">
@@ -1146,6 +1147,7 @@ var EMBEDDED_VOCABULARY = [{"word":"abnormal","phonetic":"/æbˈnɔːml/","pos":
 <script src="js/study-report.js"></script>
 <script src="js/lit-vocab-card.js"></script>
 <script src="js/dark-mode.js"></script>
+<script src="js/recent-words.js"></script>
 <script>window.$ = window.$ || function(id) { return document.getElementById(id); };</script>
 
 <script>

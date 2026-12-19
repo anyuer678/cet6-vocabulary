@@ -1113,6 +1113,7 @@ var vocabulary = EMBEDDED_VOCABULARY, allWords = [];
         var w = vocabulary.find(function(v) { return v.word === word; });
         if (!w) { showToast('未找到单词: ' + word, 'error'); return; }
         wdCurrentWord = w;
+        if (typeof recentWordsRecord === 'function') recentWordsRecord(w.word);
         $('wdWord').textContent = w.word;
         $('wdPhonetic').textContent = w.phonetic || '';
         $('wdPos').textContent = w.pos || '';
@@ -2343,6 +2344,7 @@ var vocabulary = EMBEDDED_VOCABULARY, allWords = [];
         var diffFilter = window._overviewDiff || 'all';
         var letterFilter = window._overviewLetter || 'all';
         var sortBy = window._overviewSort || 'abc';
+        var recentRank = statusFilter === 'recent' && typeof recentWordsOrder === 'function' ? recentWordsOrder() : null;
 
         overviewFilteredData = vocabulary.filter(function(w) {
             if (letterFilter !== 'all' && !w.word.toUpperCase().startsWith(letterFilter)) return false;
@@ -2351,6 +2353,7 @@ var vocabulary = EMBEDDED_VOCABULARY, allWords = [];
             if (statusFilter === 'wrong' && !errorWords.some(function(e) { return e.word === w.word; })) return false;
             if (statusFilter === 'new' && (masteredWords.indexOf(w.word) !== -1 || errorWords.some(function(e) { return e.word === w.word; }))) return false;
             if (statusFilter === 'favorite' && favoriteWords.indexOf(w.word) === -1) return false;
+            if (statusFilter === 'recent' && (!recentRank || !Object.prototype.hasOwnProperty.call(recentRank, w.word))) return false;
             if (searchTerm && w.word.toLowerCase().indexOf(searchTerm) === -1 && w.definition.toLowerCase().indexOf(searchTerm) === -1) return false;
             return true;
         });
@@ -2371,6 +2374,11 @@ var vocabulary = EMBEDDED_VOCABULARY, allWords = [];
                 return a.word.localeCompare(b.word);
             });
         }
+        if (recentRank) {
+            overviewFilteredData.sort(function(a, b) {
+                return (recentRank[a.word] === undefined ? 99999 : recentRank[a.word]) - (recentRank[b.word] === undefined ? 99999 : recentRank[b.word]);
+            });
+        }
 
         $('overviewCount').textContent = '(' + overviewFilteredData.length + '词)';
 
@@ -2384,7 +2392,11 @@ var vocabulary = EMBEDDED_VOCABULARY, allWords = [];
         var pageData = overviewFilteredData.slice(0, endIndex);
 
         if (!pageData.length) {
-            $('overviewList').innerHTML = '<p class="text-gray-400 text-center py-10">没有匹配的单词</p>';
+            if (window._overviewStatus === 'recent' && typeof recentWordsCount === 'function' && !recentWordsCount() && !($('overviewSearch').value || '').trim()) {
+                $('overviewList').innerHTML = '<p class="text-gray-400 text-center py-10">还没有查看记录，点开任意单词弹窗后就会出现在这里</p>';
+            } else {
+                $('overviewList').innerHTML = '<p class="text-gray-400 text-center py-10">没有匹配的单词</p>';
+            }
             return;
         }
 
