@@ -44,6 +44,7 @@ function spellModeLeaveRound() {
     spellModeRoundPrev = 'new';
     spellModeStats = { total: 0, correct: 0 };
     spellModeRenderScope();
+    spellModeRenderRoundList();
     renderSpellModeStats();
     showToast('本轮错词都练对了，已回到原范围', 'success');
 }
@@ -58,6 +59,36 @@ function spellModePool(all) {
         return roundPool;
     }
     return spellModePoolFor(spellModeScope, all);
+}
+
+function spellModeOpenRoundWord(word) {
+    if (typeof showWordDetail === 'function') showWordDetail(word);
+}
+
+function spellModeRenderRoundList() {
+    var el = document.getElementById('spellRoundList');
+    if (!el) return;
+    while (el.firstChild) el.removeChild(el.firstChild);
+    if (!spellModeRoundWrong.length) {
+        el.style.display = 'none';
+        return;
+    }
+    el.style.display = 'flex';
+    var label = document.createElement('span');
+    label.className = 'spell-round-label';
+    label.textContent = '本轮错词（点词看详情）';
+    el.appendChild(label);
+    for (var i = 0; i < spellModeRoundWrong.length; i++) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'spell-round-item';
+        btn.textContent = spellModeRoundWrong[i];
+        btn.setAttribute('data-word', spellModeRoundWrong[i]);
+        (function(w) {
+            btn.addEventListener('click', function() { spellModeOpenRoundWord(w); });
+        })(spellModeRoundWrong[i]);
+        el.appendChild(btn);
+    }
 }
 
 function spellModeRenderScope() {
@@ -100,6 +131,7 @@ function openSpellMode() {
     var recallTab = document.querySelector('.wd1-tabbar button[data-tab="recall"]');
     if (recallTab) recallTab.classList.add('active');
     spellModeRenderScope();
+    spellModeRenderRoundList();
     renderSpellModeStats();
 }
 
@@ -116,6 +148,7 @@ function spellModeRecord(ok) {
     }
     spellModeStats.total++;
     if (ok) spellModeStats.correct++;
+    spellModeRenderRoundList();
     renderSpellModeStats();
 }
 
@@ -145,9 +178,11 @@ document.addEventListener('keydown', function(e) {
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function() {
         spellModeRenderScope();
+        spellModeRenderRoundList();
         renderSpellModeStats();
     });
 } else {
     spellModeRenderScope();
+    spellModeRenderRoundList();
     renderSpellModeStats();
 }
