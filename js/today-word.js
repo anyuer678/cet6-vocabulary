@@ -93,6 +93,13 @@ function todayWordOpen() {
     }
 }
 
+/* 「发音」：朗读当前卡片上的今日单词，不打开详情弹窗 */
+function todayWordSpeak() {
+    if (todayWordCurrent && todayWordCurrent.word && typeof speakWord === 'function') {
+        speakWord(todayWordCurrent.word);
+    }
+}
+
 /* 「换一个」：当天顺延到词池里的下一个词，并记下次数，同一天刷新不变 */
 function todayWordSwap() {
     if (typeof vocabulary === 'undefined' || !vocabulary || !vocabulary.length) return;
