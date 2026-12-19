@@ -21,6 +21,8 @@
 <link rel="stylesheet" href="css/mobile.css">
 <link rel="stylesheet" href="css/preview-components.css">
 <link rel="stylesheet" href="css/literature.css">
+<link rel="stylesheet" href="css/dark-mode.css">
+<script>try{if(localStorage.getItem('cet6_dark_mode')==='1')document.documentElement.setAttribute('data-color-mode','dark')}catch(e){}</script>
 <style>:root{--img-p1:url("theme-images/img-p1.png");--img-p2:url("theme-images/img-p2.png");--img-p3:url("theme-images/img-p3.png");--img-p4:url("theme-images/img-p4.png");--img-p5:url("theme-images/img-p5.png");--img-p6:url("theme-images/img-p6.png");--img-p7:url("theme-images/img-p7.jpg");--img-p8:url("theme-images/img-p8.jpg");--img-p9:url("theme-images/img-p9.jpg");--img-p10:url("theme-images/img-p10.jpg");--img-p11:url("theme-images/img-p11.jpg");--img-p12:url("theme-images/img-p12.jpg");--img-p13:url("theme-images/img-p13.jpg");--img-p14:url("theme-images/img-p14.jpg");--img-p15:url("theme-images/img-p15.jpg");--img-p16:url("theme-images/img-p16.jpg");--img-p17:url("theme-images/img-p17.jpg");--img-p18:url("theme-images/img-p18.jpg");--img-p19:url("theme-images/img-p19.jpg");--img-p20:url("theme-images/img-p20.jpg");--img-bg:transparent}body[data-theme="paper-1"]{--bg:var(--img-p1);--img-bg:var(--img-p1)}body[data-theme="paper-2"]{--bg:var(--img-p2);--img-bg:var(--img-p2)}body[data-theme="paper-3"]{--bg:var(--img-p3);--img-bg:var(--img-p3)}body[data-theme="paper-4"]{--bg:var(--img-p4);--img-bg:var(--img-p4)}body[data-theme="paper-5"]{--bg:var(--img-p5);--img-bg:var(--img-p5)}body[data-theme="paper-6"]{--bg:var(--img-p6);--img-bg:var(--img-p6)}body[data-theme="portrait-1"]{--bg:var(--img-p7);--img-bg:var(--img-p7)}body[data-theme="portrait-2"]{--bg:var(--img-p8);--img-bg:var(--img-p8)}body[data-theme="portrait-3"]{--bg:var(--img-p9);--img-bg:var(--img-p9)}body[data-theme="portrait-4"]{--bg:var(--img-p10);--img-bg:var(--img-p10)}body[data-theme="portrait-5"]{--bg:var(--img-p11);--img-bg:var(--img-p11)}body[data-theme="portrait-6"]{--bg:var(--img-p12);--img-bg:var(--img-p12)}body[data-theme="portrait-7"]{--bg:var(--img-p13);--img-bg:var(--img-p13)}body[data-theme="portrait-8"]{--bg:var(--img-p14);--img-bg:var(--img-p14)}body[data-theme="portrait-9"]{--bg:var(--img-p15);--img-bg:var(--img-p15)}body[data-theme="portrait-10"]{--bg:var(--img-p16);--img-bg:var(--img-p16)}body[data-theme="portrait-11"]{--bg:var(--img-p17);--img-bg:var(--img-p17)}body[data-theme="portrait-12"]{--bg:var(--img-p18);--img-bg:var(--img-p18)}body[data-theme="portrait-13"]{--bg:var(--img-p19);--img-bg:var(--img-p19)}body[data-theme="portrait-14"]{--bg:var(--img-p20);--img-bg:var(--img-p20)}body[data-theme^="solid-"]{--img-bg:none}body[data-theme^="grad-"]{--img-bg:none}body[data-theme="eink"]{--img-bg:none}body[data-theme="solid-cream"]{--bg:#faf6ed}body[data-theme="solid-paper"]{--bg:#f5efe1}body[data-theme="solid-ivory"]{--bg:#faf9f5}body[data-theme="solid-sand"]{--bg:#ede5d3}body[data-theme="solid-mist"]{--bg:#f0f4f8}body[data-theme="solid-stone"]{--bg:#f3f6f4}body[data-theme="solid-clay"]{--bg:#f5ebe0}body[data-theme="solid-ash"]{--bg:#e8e8e8}body[data-theme="grad-warm"]{--bg:linear-gradient(135deg,#f5efe1 0%,#ede5d3 50%,#f5efe1 100%)}body[data-theme="grad-sunset"]{--bg:linear-gradient(135deg,#faf6ed 0%,#f5e0c8 100%)}body[data-theme="grad-forest"]{--bg:linear-gradient(135deg,#f3f6f4 0%,#d8e4d4 100%)}body[data-theme="grad-ocean"]{--bg:linear-gradient(135deg,#f0f4f8 0%,#d8e0e8 100%)}body[data-theme="grad-mono"]{--bg:linear-gradient(135deg,#faf9f5 0%,#e8e8e8 100%)}body[data-theme="grad-paper"]{--bg:linear-gradient(180deg,#faf6ed 0%,#ede5d3 100%)}body[data-theme="grad-mint"]{--bg:linear-gradient(135deg,#faf6ed 0%,#d8e8e4 100%)}body[data-theme="grad-rose"]{--bg:linear-gradient(135deg,#faf6ed 0%,#f0d8d0 100%)}body[data-theme="eink"]{--bg:linear-gradient(135deg,#f0ede5 0%,#e8e4d8 50%,#f0ede5 100%)}
 html,body{background:var(--bg,#faf8f2)!important;background-size:cover!important;background-attachment:fixed!important}body[data-theme^="paper-"],body[data-theme^="portrait-"]{--bg:var(--img-bg)!important}
 .wd1{max-width:420px;margin:0 auto}
@@ -577,6 +579,16 @@ html,body{background:var(--bg,#faf8f2)!important;background-size:cover!important
           <label class="block text-sm font-medium mb-1">学习提醒时间</label>
           <input type="time" class="input" id="reminderTime" value="09:00" style="max-width:200px">
         </div>
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <label class="block text-sm font-medium mb-1">深色模式</label>
+            <div class="text-xs text-gray-500">深色背景，适合夜间使用</div>
+          </div>
+          <div class="flex gap-2">
+            <span class="filter-chip" id="darkOffChip" onclick="setDarkMode(false)">浅色</span>
+            <span class="filter-chip" id="darkOnChip" onclick="setDarkMode(true)">深色</span>
+          </div>
+        </div>
         <div class="flex items-center gap-3">
           <input type="checkbox" id="reminderEnabled" checked class="w-4 h-4 accent-indigo-600">
           <label class="text-sm">启用每日学习提醒</label>
@@ -1130,6 +1142,7 @@ var EMBEDDED_VOCABULARY = [{"word":"abnormal","phonetic":"/æbˈnɔːml/","pos":
 <script src="js/vocab-test.js"></script>
 <script src="js/exam-countdown.js"></script>
 <script src="js/study-report.js"></script>
+<script src="js/dark-mode.js"></script>
 <script>window.$ = window.$ || function(id) { return document.getElementById(id); };</script>
 
 <script>
