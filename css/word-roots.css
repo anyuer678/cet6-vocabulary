@@ -1,0 +1,11 @@
+.roots-block { margin: 12px 0; padding-top: 10px; border-top: 1px dashed var(--border); }
+.roots-title { font-size: 12px; color: var(--text-tertiary); margin-bottom: 6px; }
+.roots-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 4px; }
+.roots-plus { display: flex; align-items: center; color: var(--text-tertiary); font-size: 13px; }
+.roots-seg { display: inline-flex; flex-direction: column; align-items: center; gap: 1px; padding: 3px 8px; border: 1.5px solid var(--border); border-radius: var(--r-sm); background: rgba(127, 127, 127, 0.06); }
+.roots-text { font-family: Georgia, serif; font-size: 15px; line-height: 1.4; color: var(--text); white-space: nowrap; }
+.roots-meaning { font-size: 11px; line-height: 1.4; color: var(--text-secondary); white-space: nowrap; }
+.roots-root { border-color: var(--primary); }
+.roots-root .roots-text { color: var(--primary-dark); font-weight: 600; }
+.roots-prefix .roots-text, .roots-suffix .roots-text { color: var(--text-secondary); }
+.roots-note { margin-top: 6px; font-size: 11px; color: var(--text-tertiary); }
