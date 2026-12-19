@@ -512,10 +512,12 @@ function renderLiterature() {
     $('litReader').style.display = litView === 'read' ? '' : 'none';
     $('litProgress').style.display = litView === 'job' ? '' : 'none';
     $('litCloze').style.display = litView === 'cloze' ? '' : 'none';
+    $('litListen').style.display = litView === 'listen' ? '' : 'none';
     if (litView === 'shelf') litRenderShelf();
     else if (litView === 'import') litRenderImport();
     else if (litView === 'read') litRenderReader();
     else if (litView === 'cloze') litRenderCloze();
+    else if (litView === 'listen' && typeof litRenderListen === 'function') litRenderListen();
 }
 
 function litWorkRow(work) {

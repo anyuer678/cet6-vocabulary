@@ -1,0 +1,16 @@
+.lit-listen-zh {
+  font-family: var(--font-serif-cn, "Noto Serif SC", "Songti SC", "SimSun", serif);
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text, #2e2b24);
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  border-left: 3px solid var(--primary, #5a6b3a);
+  border-radius: 0 var(--r-md, 12px) var(--r-md, 12px) 0;
+}
+.lit-listen-rows { margin-bottom: 4px; }
+.lit-listen-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.lit-listen-no { flex-shrink: 0; font-size: 12px; color: var(--text-secondary, #7d7566); min-width: 64px; }
+.lit-listen-input { text-align: left; padding: 0 6px; }
+.lit-listen-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.lit-listen-btns .btn { flex-shrink: 0; white-space: nowrap; }
