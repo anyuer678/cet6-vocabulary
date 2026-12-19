@@ -1,0 +1,180 @@
+/* === 自定义主题色：html 上有 data-accent="<id>" 时生效（olive 为默认，不覆盖） ===
+   放在最后加载，盖过主题与深色模式里写死的主色。 */
+
+html[data-accent="indigo"] {
+  --primary: #3f5b8a;
+  --primary-dark: #30476d;
+  --primary-light: #e9eff7;
+  --primary-gradient: linear-gradient(135deg, #3f5b8a 0%, #5878a8 100%);
+  --accent-rgb: 63, 91, 138;
+  --accent-btn: #3f5b8a;
+  --accent-btn-hover: #30476d;
+}
+html[data-color-mode="dark"][data-accent="indigo"] {
+  --primary: #a9c2e6;
+  --primary-dark: #c6d8f0;
+  --primary-light: rgba(169, 194, 230, 0.14);
+  --accent-rgb: 169, 194, 230;
+  --accent-btn: #3f5b8a;
+  --accent-btn-hover: #4b6a9c;
+}
+
+html[data-accent="teal"] {
+  --primary: #2f6f6a;
+  --primary-dark: #245853;
+  --primary-light: #e4f0ee;
+  --primary-gradient: linear-gradient(135deg, #2f6f6a 0%, #4a8f88 100%);
+  --accent-rgb: 47, 111, 106;
+  --accent-btn: #2f6f6a;
+  --accent-btn-hover: #245853;
+}
+html[data-color-mode="dark"][data-accent="teal"] {
+  --primary: #9bd3cc;
+  --primary-dark: #b9e2dc;
+  --primary-light: rgba(155, 211, 204, 0.14);
+  --accent-rgb: 155, 211, 204;
+  --accent-btn: #2d6a64;
+  --accent-btn-hover: #367d76;
+}
+
+html[data-accent="crimson"] {
+  --primary: #8c443c;
+  --primary-dark: #6f342e;
+  --primary-light: #f5e9e6;
+  --primary-gradient: linear-gradient(135deg, #8c443c 0%, #a86056 100%);
+  --accent-rgb: 140, 68, 60;
+  --accent-btn: #8c443c;
+  --accent-btn-hover: #6f342e;
+}
+html[data-color-mode="dark"][data-accent="crimson"] {
+  --primary: #eab0a6;
+  --primary-dark: #f3c8c0;
+  --primary-light: rgba(234, 176, 166, 0.14);
+  --accent-rgb: 234, 176, 166;
+  --accent-btn: #8a4038;
+  --accent-btn-hover: #9c4c43;
+}
+
+html[data-accent="plum"] {
+  --primary: #694a7c;
+  --primary-dark: #51385f;
+  --primary-light: #f0e9f4;
+  --primary-gradient: linear-gradient(135deg, #694a7c 0%, #8664a0 100%);
+  --accent-rgb: 105, 74, 124;
+  --accent-btn: #694a7c;
+  --accent-btn-hover: #51385f;
+}
+html[data-color-mode="dark"][data-accent="plum"] {
+  --primary: #cdb2dd;
+  --primary-dark: #dec9ea;
+  --primary-light: rgba(205, 178, 221, 0.14);
+  --accent-rgb: 205, 178, 221;
+  --accent-btn: #62447a;
+  --accent-btn-hover: #72508c;
+}
+
+html[data-accent="ochre"] {
+  --primary: #8a602c;
+  --primary-dark: #6e4b20;
+  --primary-light: #f6eedf;
+  --primary-gradient: linear-gradient(135deg, #8a602c 0%, #a67a44 100%);
+  --accent-rgb: 138, 96, 44;
+  --accent-btn: #8a602c;
+  --accent-btn-hover: #6e4b20;
+}
+html[data-color-mode="dark"][data-accent="ochre"] {
+  --primary: #e2c08c;
+  --primary-dark: #ecd2a8;
+  --primary-light: rgba(226, 192, 140, 0.14);
+  --accent-rgb: 226, 192, 140;
+  --accent-btn: #825a28;
+  --accent-btn-hover: #966a32;
+}
+
+/* 按钮与选中 chip：深色模式里写死了橄榄绿底，这里用主题色的按钮底色 */
+html[data-accent]:not([data-accent="olive"]) .btn-primary,
+html[data-color-mode="dark"][data-accent]:not([data-accent="olive"]) .filter-chip.active {
+  background: var(--accent-btn) !important;
+  color: #fff !important;
+}
+html[data-accent]:not([data-accent="olive"]) .btn-primary:hover:not(:disabled),
+html[data-accent]:not([data-accent="olive"]) .btn-primary:active:not(:disabled) {
+  background: var(--accent-btn-hover) !important;
+}
+
+/* 底栏当前标签 */
+html[data-accent]:not([data-accent="olive"]) .wd1-tabbar button:active {
+  background: rgba(var(--accent-rgb), 0.08) !important;
+}
+html[data-accent]:not([data-accent="olive"]) .wd1-tabbar button.active {
+  background: rgba(var(--accent-rgb), 0.12) !important;
+  color: var(--primary-dark) !important;
+  box-shadow: inset 0 2px 0 var(--primary) !important;
+}
+html[data-color-mode="dark"][data-accent]:not([data-accent="olive"]) .wd1-tabbar button.active {
+  background: rgba(var(--accent-rgb), 0.16) !important;
+  color: var(--primary) !important;
+  box-shadow: inset 0 2px 0 var(--primary) !important;
+}
+
+/* 写死了橄榄色浅底的零散位置，改成主题色的浅底 */
+html[data-accent]:not([data-accent="olive"]) .lit-new,
+html[data-accent]:not([data-accent="olive"]) .fam-chip,
+html[data-accent]:not([data-accent="olive"]) .vt-up {
+  background: rgba(var(--accent-rgb), 0.10);
+}
+html[data-accent]:not([data-accent="olive"]) .lit-blank,
+html[data-accent]:not([data-accent="olive"]) .lit-blank.ok {
+  background: rgba(var(--accent-rgb), 0.10);
+}
+html[data-accent]:not([data-accent="olive"]) .lit-blank:focus {
+  background: rgba(var(--accent-rgb), 0.18);
+}
+html[data-accent]:not([data-accent="olive"]) .lit-vocab-row:active {
+  background: rgba(var(--accent-rgb), 0.08);
+}
+html[data-accent]:not([data-accent="olive"]) .daily-goal-bar,
+html[data-accent]:not([data-accent="olive"]) .exam-bar {
+  background: rgba(var(--accent-rgb), 0.07);
+  border-color: rgba(var(--accent-rgb), 0.14);
+}
+html[data-accent]:not([data-accent="olive"]) .report-cell {
+  background: rgba(var(--accent-rgb), 0.08);
+}
+html[data-accent]:not([data-accent="olive"]) .vt-option.vt-right {
+  background: rgba(var(--accent-rgb), 0.14);
+}
+html[data-accent]:not([data-accent="olive"]) .tap-word:active {
+  background: rgba(var(--accent-rgb), 0.14);
+}
+
+/* 设置页的主题色选择 */
+.accent-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+  max-width: 190px;
+}
+.accent-chip {
+  padding: 4px 10px;
+  font-size: 12px;
+  user-select: none;
+}
+.accent-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+.filter-chip.active .accent-dot {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+.accent-dot-olive { background: #5a6b3a; }
+.accent-dot-indigo { background: #3f5b8a; }
+.accent-dot-teal { background: #2f6f6a; }
+.accent-dot-crimson { background: #8c443c; }
+.accent-dot-plum { background: #694a7c; }
+.accent-dot-ochre { background: #8a602c; }
