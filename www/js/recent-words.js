@@ -61,3 +61,14 @@ function recentWordsClear() {
         localStorage.removeItem(RECENT_WORDS_KEY);
     } catch (e) {}
 }
+
+/* 只删一个词的查看记录，其余顺序不变；删到没有时直接清掉存储 */
+function recentWordsRemove(word) {
+    if (!word) return false;
+    var list = recentWordsLoad();
+    var kept = list.filter(function(item) { return item.word.toLowerCase() !== String(word).toLowerCase(); });
+    if (kept.length === list.length) return false;
+    if (!kept.length) recentWordsClear();
+    else recentWordsSave(kept);
+    return true;
+}

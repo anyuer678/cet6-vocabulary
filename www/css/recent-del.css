@@ -1,0 +1,22 @@
+/* === 词典页「最近查看」每条记录旁的单个删除按钮 === */
+.recent-del-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-left: 6px;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--text-tertiary);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+}
+.recent-del-btn:active {
+  color: var(--danger);
+  border-color: var(--danger);
+}
