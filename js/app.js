@@ -542,6 +542,7 @@ var vocabulary = EMBEDDED_VOCABULARY, allWords = [];
         if (tab === 'overview') { initOverviewFilters(); renderOverview(); }
         if (tab === 'memorize') updateWordCard();
         if (tab === 'memorize' && typeof renderExamCountdown === 'function') renderExamCountdown();
+        if (tab === 'memorize' && typeof renderTodayWord === 'function') renderTodayWord();
         if (tab === 'spell') { nextSpell(); }
         if (tab === 'recall') {
             if (recallMode === 'reverse') nextRecall();
