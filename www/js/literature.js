@@ -212,6 +212,27 @@ function litSplitZh(text) {
     return out;
 }
 
+function litSplitEn(text) {
+    var out = [], raw = String(text || '').split(/\r?\n/), i, j, line, parts;
+    for (i = 0; i < raw.length; i++) {
+        line = raw[i].replace(/\s+/g, ' ').trim();
+        if (!line) continue;
+        if (line.length > 200) {
+            parts = line.match(/[^.!?]+[.!?]+["')\]]*/g) || [];
+            if (!parts.length) parts = [line];
+            for (j = 0; j < parts.length; j++) if (parts[j].trim()) out.push(parts[j].trim());
+        } else {
+            out.push(line);
+        }
+    }
+    return out;
+}
+
+function litIsEnOnly(work) {
+    for (var i = 0; i < work.zh.length; i++) if (work.zh[i]) return false;
+    return true;
+}
+
 function litMissing(work) {
     var out = [];
     for (var i = 0; i < work.zh.length; i++) if (!work.en[i]) out.push(i);
@@ -526,7 +547,7 @@ function litWorkRow(work) {
     var info = litAnalyze(work);
     var missing = litMissing(work).length;
     main.appendChild(litEl('div', 'lit-work-title', '《' + work.title + '》'));
-    main.appendChild(litEl('div', 'lit-work-meta', (work.author ? work.author + ' · ' : '') + work.zh.length + ' 行 · 六级词汇 ' + info.words.length + ' · 待学 ' + info.pending));
+    main.appendChild(litEl('div', 'lit-work-meta', (work.author ? work.author + ' · ' : '') + (litIsEnOnly(work) ? '纯英文 · ' : '') + work.zh.length + ' 行 · 六级词汇 ' + info.words.length + ' · 待学 ' + info.pending));
     main.onclick = function() { litOpenWork(work.id); };
     row.appendChild(main);
     if (missing) {
@@ -593,7 +614,7 @@ function litSetChip(id, active, text) {
 function litLineNode(work, i) {
     var line = litEl('div', 'lit-line' + (litOpts.hideEn ? ' lit-hide-en' : ''));
     var zhRow = litEl('div', 'lit-zh-row');
-    zhRow.appendChild(litEl('div', 'lit-zh', work.zh[i]));
+    if (work.zh[i]) zhRow.appendChild(litEl('div', 'lit-zh', work.zh[i]));
     if (work.en[i]) {
         var btn = litEl('button', 'btn btn-ghost btn-sm lit-speak', '朗读');
         btn.onclick = (function(text) { return function(e) { e.stopPropagation(); speakWord(text); }; })(work.en[i]);
@@ -644,6 +665,9 @@ function litRenderReader() {
     for (i = 0; i < work.zh.length; i++) box.appendChild(litLineNode(work, i));
     $('litStudyBtn').textContent = '学习本文生词 (' + info.pending + ')';
     $('litRetranslateBtn').textContent = litMissing(work).length ? '翻译剩余行' : '重新翻译';
+    var enOnly = litIsEnOnly(work);
+    $('litRetranslateBtn').style.display = enOnly ? 'none' : '';
+    $('litClozeBtn').style.display = enOnly ? 'none' : '';
 }
 
 /* ---------- 交互入口（内联 onclick 调用） ---------- */
@@ -754,17 +778,34 @@ function litTestAI() {
 function litSubmitImport() {
     if (litJob) { showToast('正在翻译中，请稍候', 'info'); return; }
     var zh = litSplitZh($('litZh').value);
-    if (!zh.length) { showToast('请先粘贴中文原文', 'error'); return; }
-    var enText = $('litEn').value, i;
+    var enText = $('litEn').value, i, enOnly = false, enLines = [], fallbackTitle = '';
+    if (!zh.length) {
+        enLines = litSplitEn(enText);
+        if (!enLines.length) { showToast('请先粘贴中文原文，或把纯英文文章粘贴到「英文译文」一栏', 'error'); return; }
+        zh = enLines.map(function() { return ''; });
+        enOnly = true;
+        fallbackTitle = enLines[0];
+    } else {
+        fallbackTitle = zh[0];
+    }
+    fallbackTitle = fallbackTitle.replace(/[，。！？；,.!?;].*$/, '').split(/\s+/).slice(0, 4).join(' ').slice(0, 30);
     var work = {
         id: 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
-        title: $('litTitle').value.trim() || zh[0].replace(/[，。！？；,.!?;].*$/, '').slice(0, 12),
+        title: $('litTitle').value.trim() || fallbackTitle,
         author: $('litAuthor').value.trim(),
         zh: zh,
         en: [],
         time: Date.now(),
         model: ''
     };
+    if (enOnly) {
+        work.en = enLines;
+        litWorks.unshift(work);
+        litSave();
+        showToast('已导入英文文章（共 ' + work.en.length + ' 行）', 'success');
+        litOpenWork(work.id);
+        return;
+    }
     if (enText.trim()) {
         var en = enText.split(/\r?\n/).map(function(l) { return l.trim(); }).filter(function(l) { return l; });
         if (en.length !== zh.length && !confirm('中文 ' + zh.length + ' 行，英文 ' + en.length + ' 行，行数不一致。\n将按顺序逐行对应，多出的行会被忽略。是否继续？')) return;

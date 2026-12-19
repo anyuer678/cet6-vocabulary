@@ -1019,13 +1019,13 @@ html,body{background:var(--bg,#faf8f2)!important;background-size:cover!important
           <input type="text" class="input" id="litAuthor" placeholder="如：李白" maxlength="40" autocomplete="off">
         </div>
         <div class="lit-field">
-          <label class="lit-label" for="litZh">中文原文</label>
+          <label class="lit-label" for="litZh">中文原文（纯英文文章可留空）</label>
           <textarea class="textarea" id="litZh" rows="7" placeholder="粘贴诗词或文学段落，一行一句；长段落会自动按句切分"></textarea>
           <button class="btn btn-outline btn-sm mt-1" onclick="litPickFile()">选择 TXT 文件</button>
         </div>
         <div class="lit-field">
-          <label class="lit-label" for="litEn">英文译文（可选）</label>
-          <textarea class="textarea" id="litEn" rows="5" placeholder="已有译文可按行粘贴，一行对一行；留空则自动翻译"></textarea>
+          <label class="lit-label" for="litEn">英文译文 / 纯英文原文（可选）</label>
+          <textarea class="textarea" id="litEn" rows="5" placeholder="中文作品可按行粘贴译文，一行对一行，留空则自动翻译；纯英文文章直接粘贴到这里（中文原文留空即可）"></textarea>
         </div>
         <div class="lit-ai-box">
           <div class="lit-ai-head" onclick="litToggleAI()">
