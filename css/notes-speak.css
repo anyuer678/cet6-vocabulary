@@ -1,0 +1,4 @@
+.notes-speak-btn { height: 26px; padding: 0 9px; font-size: 12px; line-height: 24px; white-space: nowrap; flex-shrink: 0; }
+.notes-item-head { gap: 8px; }
+.notes-item-meta { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.notes-speak-btn.speaking { border-color: var(--primary); color: var(--primary); font-weight: 600; }

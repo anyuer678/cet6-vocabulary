@@ -1085,10 +1085,11 @@ var vocabulary = EMBEDDED_VOCABULARY, allWords = [];
         for (var i = 0; i < notesArr.length; i++) {
             var n = notesArr[i];
             var preview = n.note.length > 60 ? n.note.substring(0, 60) + '...' : n.note;
-            html += '<div class="p-3 rounded" style="background:rgba(255,255,255,0.25);border:1px solid rgba(226,232,240,0.3);cursor:pointer" onclick="jumpToNoteWord(\'' + n.word.replace(/'/g, "\\'") + '\')">';
-            html += '<div class="flex items-center justify-between mb-1">';
+            html += '<div class="p-3 rounded notes-item" style="background:rgba(255,255,255,0.25);border:1px solid rgba(226,232,240,0.3);cursor:pointer" onclick="jumpToNoteWord(\'' + n.word.replace(/'/g, "\\'") + '\')">';
+            html += '<div class="flex items-center justify-between mb-1 notes-item-head">';
             html += '<span class="font-semibold text-indigo-700">' + n.word + '</span>';
-            html += '<span class="text-xs text-gray-400">' + (n.phonetic || '') + '</span>';
+            html += '<span class="notes-item-meta"><span class="text-xs text-gray-400">' + (n.phonetic || '') + '</span>';
+            html += '<button type="button" class="btn btn-outline notes-speak-btn" data-word="' + n.word.replace(/"/g, '&quot;') + '" onclick="notesSpeakItem(event, \'' + n.word.replace(/'/g, "\\'") + '\')">朗读</button></span>';
             html += '</div>';
             html += '<div class="text-sm text-gray-500">' + (n.definition || '') + '</div>';
             html += '<div class="text-sm text-gray-600 mt-1">' + preview.replace(/</g, '&lt;') + '</div>';
