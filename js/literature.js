@@ -661,6 +661,7 @@ function litShowShelf() {
 function litOpenWork(id) {
     litCurrentId = id;
     litView = 'read';
+    if (typeof litCardReset === 'function') litCardReset();
     renderLiterature();
     window.scrollTo(0, 0);
 }

@@ -1028,9 +1028,11 @@ html,body{background:var(--bg,#faf8f2)!important;background-size:cover!important
         <div class="flex gap-2 flex-wrap mt-4">
           <button class="btn btn-primary btn-sm" id="litStudyBtn" onclick="litStudy()">学习本文生词</button>
           <button class="btn btn-outline btn-sm" id="litClozeBtn" onclick="litOpenCloze()">填空练习</button>
+          <button class="btn btn-outline btn-sm" id="litCardBtn" onclick="litToggleVocabCard()">生词卡片</button>
           <button class="btn btn-outline btn-sm" onclick="litSpeakAll()">朗读全文</button>
           <button class="btn btn-danger btn-sm" onclick="litDeleteWork(litCurrentId)">删除</button>
         </div>
+        <div id="litCardBox" style="display:none"></div>
       </div>
 
       <div id="litProgress" style="display:none">
@@ -1142,6 +1144,7 @@ var EMBEDDED_VOCABULARY = [{"word":"abnormal","phonetic":"/æbˈnɔːml/","pos":
 <script src="js/vocab-test.js"></script>
 <script src="js/exam-countdown.js"></script>
 <script src="js/study-report.js"></script>
+<script src="js/lit-vocab-card.js"></script>
 <script src="js/dark-mode.js"></script>
 <script>window.$ = window.$ || function(id) { return document.getElementById(id); };</script>
 
