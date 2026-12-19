@@ -44,6 +44,7 @@ function todayWordPickDate(words, mastered, dayNumber, dateKey, offset) {
         $('todayWordDef').textContent = todayWordCurrent.definition || '';
         bar.style.display = '';
         todayWordFavUpdate();
+        todayWordResetUpdate(dateKey);
     }
     return todayWordCurrent;
 }
@@ -142,6 +143,30 @@ function todayWordFav() {
         if (typeof showToast === 'function') showToast('已取消收藏 ' + word, 'info');
     }
     todayWordFavUpdate();
+}
+
+/* 刷新「还原」按钮：当天换过词才显示，没换过隐藏 */
+function todayWordResetUpdate(dateKey) {
+    var btn = $('todayWordReset');
+    if (!btn) return;
+    var todayKey = todayWordDateKey(new Date());
+    var swapped = (!dateKey || dateKey === todayKey) && todayWordSwapRead(todayKey) > 0;
+    btn.style.display = swapped ? '' : 'none';
+}
+
+/* 「还原」：清掉当天换词次数，回到按日期轮换的今日原词，不打开详情弹窗 */
+function todayWordReset() {
+    if (typeof vocabulary === 'undefined' || !vocabulary || !vocabulary.length) return;
+    var d = new Date();
+    var key = todayWordDateKey(d);
+    if (todayWordSwapRead(key) <= 0) return;
+    try {
+        localStorage.removeItem(TODAY_WORD_SWAP_KEY);
+    } catch (e) {}
+    renderTodayWord(d);
+    if (todayWordCurrent && todayWordCurrent.word && typeof showToast === 'function') {
+        showToast('已回到今日原词 ' + todayWordCurrent.word, 'info');
+    }
 }
 
 /* 接在单词弹窗关闭钩子后面：弹窗里改过收藏，卡片按钮跟着刷新 */

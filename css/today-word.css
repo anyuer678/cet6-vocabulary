@@ -14,7 +14,7 @@
 .today-word-head {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   font-size: 11px;
   margin-bottom: 4px;
 }
@@ -85,4 +85,8 @@
 }
 html[data-color-mode="dark"] .today-word-swap.today-word-fav-on {
   color: #1b1d19;
+}
+/* 换过词后多出「还原」按钮，头部间距收紧一点保证 400px 一行排下 */
+.today-word-reset {
+  padding: 0 5px;
 }
