@@ -43,6 +43,7 @@ function todayWordPickDate(words, mastered, dayNumber, dateKey, offset) {
         $('todayWordPos').textContent = todayWordCurrent.pos || '';
         $('todayWordDef').textContent = todayWordCurrent.definition || '';
         bar.style.display = '';
+        todayWordFavUpdate();
     }
     return todayWordCurrent;
 }
@@ -111,5 +112,45 @@ function todayWordSwap() {
         showToast('已换到 ' + todayWordCurrent.word, 'info');
     }
 }
+
+/* 刷新「收藏」按钮的文字和样式，跟着当前今日单词是否已收藏走 */
+function todayWordFavUpdate() {
+    var btn = $('todayWordFav');
+    if (!btn) return;
+    var fav = false;
+    if (todayWordCurrent && todayWordCurrent.word && typeof favoriteWords !== 'undefined' && favoriteWords) {
+        fav = favoriteWords.indexOf(todayWordCurrent.word) !== -1;
+    }
+    btn.textContent = fav ? '已收藏' : '收藏';
+    btn.className = fav ? 'today-word-swap today-word-fav-on' : 'today-word-swap';
+    btn.title = fav ? '把今日单词移出收藏' : '把今日单词加入收藏';
+}
+
+/* 「收藏」：把当前卡片上的今日单词加入或取消收藏，不打开详情弹窗 */
+function todayWordFav() {
+    if (!todayWordCurrent || !todayWordCurrent.word) return;
+    if (typeof favoriteWords === 'undefined' || !favoriteWords || typeof saveData !== 'function') return;
+    var word = todayWordCurrent.word;
+    var idx = favoriteWords.indexOf(word);
+    if (idx === -1) {
+        favoriteWords.push(word);
+        saveData();
+        if (typeof showToast === 'function') showToast('已收藏 ' + word, 'success');
+    } else {
+        favoriteWords.splice(idx, 1);
+        saveData();
+        if (typeof showToast === 'function') showToast('已取消收藏 ' + word, 'info');
+    }
+    todayWordFavUpdate();
+}
+
+/* 接在单词弹窗关闭钩子后面：弹窗里改过收藏，卡片按钮跟着刷新 */
+(function() {
+    var prev = typeof onWordDetailClosed === 'function' ? onWordDetailClosed : null;
+    window.onWordDetailClosed = function() {
+        if (prev) prev();
+        todayWordFavUpdate();
+    };
+})();
 
 renderTodayWord();

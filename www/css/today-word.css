@@ -78,3 +78,11 @@
 .today-word-swap:active {
   background: rgba(var(--accent-rgb, 90, 107, 58), 0.13);
 }
+.today-word-swap.today-word-fav-on {
+  color: #fff;
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+html[data-color-mode="dark"] .today-word-swap.today-word-fav-on {
+  color: #1b1d19;
+}
