@@ -960,11 +960,16 @@ html,body{background:var(--bg,#faf8f2)!important;background-size:cover!important
   <div id="literature" class="tab-content">
     <div class="card">
       <div id="litShelf">
-        <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center justify-between gap-2 flex-wrap mb-4">
           <h3 class="text-lg font-semibold">诗词书架 <span class="text-sm font-normal text-gray-400" id="litShelfCount"></span></h3>
-          <button class="btn btn-primary btn-sm" onclick="litOpenImport()">导入作品</button>
+          <div class="flex items-center gap-2">
+            <button class="btn btn-outline btn-sm" onclick="litBackupExport()">导出书架</button>
+            <button class="btn btn-outline btn-sm" onclick="litBackupPick()">导入备份</button>
+            <button class="btn btn-primary btn-sm" onclick="litOpenImport()">导入作品</button>
+          </div>
         </div>
         <div id="litShelfList"></div>
+        <input type="file" id="litBackupInput" accept=".json,application/json" style="display:none" onchange="litBackupPicked(event)">
       </div>
 
       <div id="litImport" style="display:none">
@@ -1154,6 +1159,7 @@ var EMBEDDED_VOCABULARY = [{"word":"abnormal","phonetic":"/æbˈnɔːml/","pos":
 <script src="js/dark-mode.js"></script>
 <script src="js/recent-words.js"></script>
 <script src="js/print-list.js"></script>
+<script src="js/lit-backup.js"></script>
 <script>window.$ = window.$ || function(id) { return document.getElementById(id); };</script>
 
 <script>
