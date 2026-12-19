@@ -4,7 +4,7 @@
 module.exports = async a => {
   await a.sleep(1500);
   a.check('默写范围模块已加载', await a.ev("typeof spellModeSetScope === 'function' && typeof spellModePool === 'function' && document.getElementById('spellScopeNew') !== null && document.getElementById('spellScopeWrong') !== null && document.getElementById('spellScopeFavorite') !== null"));
-  a.check('默写页有三个范围按钮', await a.ev("(function(){ var box = document.getElementById('spellModeScope'); var chips = box.querySelectorAll('button.filter-chip'); return chips.length === 3 && chips[0].textContent === '全部未掌握' && chips[1].textContent === '只默写错词本' && chips[2].textContent === '只默写收藏'; })()"));
+  a.check('默写页有四个范围按钮', await a.ev("(function(){ var box = document.getElementById('spellModeScope'); var chips = box.querySelectorAll('button.filter-chip'); return chips.length === 4 && chips[0].textContent === '全部未掌握' && chips[1].textContent === '只默写错词本' && chips[2].textContent === '只默写收藏' && chips[3].textContent === '只练本轮错词'; })()"));
 
   const backup = await a.ev("JSON.stringify({ d: localStorage.getItem('cet6_data'), mode: localStorage.getItem('cet6_recallMode') })");
   await a.ev("masteredWords = []; errorWords = [vocabulary[0]]; favoriteWords = [vocabulary[1].word]; saveData(); true");

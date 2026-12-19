@@ -1,5 +1,7 @@
 var spellModeStats = { total: 0, correct: 0 };
 var spellModeScope = 'new';
+var spellModeRoundWrong = [];
+var spellModeRoundPrev = 'new';
 
 function spellModeHasScope(scope) {
     return !!spellModePoolFor(scope, vocabulary).length;
@@ -7,6 +9,12 @@ function spellModeHasScope(scope) {
 
 function spellModePoolFor(scope, all) {
     var list = all || [], out = [], i, j, word;
+    if (scope === 'round') {
+        for (i = 0; i < list.length; i++) {
+            if (spellModeRoundWrong.indexOf(list[i].word) !== -1) out.push(list[i]);
+        }
+        return out;
+    }
     if (scope === 'wrong') {
         for (i = 0; i < list.length; i++) {
             word = list[i].word;
@@ -28,12 +36,32 @@ function spellModePoolFor(scope, all) {
     return out;
 }
 
+function spellModeLeaveRound() {
+    var prev = spellModeRoundPrev;
+    if (prev !== 'new' && prev !== 'wrong' && prev !== 'favorite') prev = 'new';
+    if (!spellModeHasScope(prev)) prev = 'new';
+    spellModeScope = prev;
+    spellModeRoundPrev = 'new';
+    spellModeStats = { total: 0, correct: 0 };
+    spellModeRenderScope();
+    renderSpellModeStats();
+    showToast('本轮错词都练对了，已回到原范围', 'success');
+}
+
 function spellModePool(all) {
+    if (spellModeScope === 'round') {
+        var roundPool = spellModePoolFor('round', all);
+        if (!roundPool.length) {
+            spellModeLeaveRound();
+            return spellModePoolFor(spellModeScope, all);
+        }
+        return roundPool;
+    }
     return spellModePoolFor(spellModeScope, all);
 }
 
 function spellModeRenderScope() {
-    var ids = { 'new': 'spellScopeNew', 'wrong': 'spellScopeWrong', 'favorite': 'spellScopeFavorite' };
+    var ids = { 'new': 'spellScopeNew', 'wrong': 'spellScopeWrong', 'favorite': 'spellScopeFavorite', 'round': 'spellScopeRound' };
     for (var key in ids) {
         var el = document.getElementById(ids[key]);
         if (el) el.classList.toggle('active', key === spellModeScope);
@@ -41,13 +69,15 @@ function spellModeRenderScope() {
 }
 
 function spellModeSetScope(scope) {
-    if (scope !== 'new' && scope !== 'wrong' && scope !== 'favorite') return;
+    if (scope !== 'new' && scope !== 'wrong' && scope !== 'favorite' && scope !== 'round') return;
     if (scope === spellModeScope) return;
     if (!spellModeHasScope(scope)) {
         if (scope === 'wrong') showToast('错词本里还没有单词', 'info');
-        else showToast('收藏里还没有单词', 'info');
+        else if (scope === 'favorite') showToast('收藏里还没有单词', 'info');
+        else if (scope === 'round') showToast('本轮还没有答错的词', 'info');
         return;
     }
+    if (spellModeScope !== 'round') spellModeRoundPrev = spellModeScope;
     spellModeScope = scope;
     spellModeStats = { total: 0, correct: 0 };
     spellModeRenderScope();
@@ -57,12 +87,15 @@ function spellModeSetScope(scope) {
     if (input) input.focus();
     if (scope === 'wrong') showToast('已切到：只默写错词本', 'info');
     else if (scope === 'favorite') showToast('已切到：只默写收藏', 'info');
+    else if (scope === 'round') showToast('已切到：只练本轮错词', 'info');
     else showToast('已切到：全部未掌握', 'info');
 }
 
 function openSpellMode() {
     spellModeStats = { total: 0, correct: 0 };
     spellModeScope = 'new';
+    spellModeRoundWrong = [];
+    spellModeRoundPrev = 'new';
     switchTab('spell');
     var recallTab = document.querySelector('.wd1-tabbar button[data-tab="recall"]');
     if (recallTab) recallTab.classList.add('active');
@@ -75,6 +108,12 @@ function spellModeBack() {
 }
 
 function spellModeRecord(ok) {
+    var word = (typeof spellWord !== 'undefined' && spellWord) ? spellWord.word : '';
+    if (word) {
+        var idx = spellModeRoundWrong.indexOf(word);
+        if (!ok && idx === -1) spellModeRoundWrong.push(word);
+        if (ok && idx !== -1) spellModeRoundWrong.splice(idx, 1);
+    }
     spellModeStats.total++;
     if (ok) spellModeStats.correct++;
     renderSpellModeStats();
@@ -84,7 +123,9 @@ function renderSpellModeStats() {
     var el = document.getElementById('spellModeStats');
     if (!el) return;
     var rate = spellModeStats.total > 0 ? Math.round(spellModeStats.correct / spellModeStats.total * 100) + '%' : '0%';
-    el.textContent = '本轮已默写 ' + spellModeStats.total + ' 题 · 正确 ' + spellModeStats.correct + ' · 正确率 ' + rate;
+    var text = '本轮已默写 ' + spellModeStats.total + ' 题 · 正确 ' + spellModeStats.correct + ' · 正确率 ' + rate;
+    if (spellModeScope === 'round') text += ' · 本轮错词剩 ' + spellModePoolFor('round', vocabulary).length + ' 个';
+    el.textContent = text;
 }
 
 document.addEventListener('keydown', function(e) {
