@@ -1674,6 +1674,10 @@ var vocabulary = EMBEDDED_VOCABULARY, allWords = [];
     function nextSpell() {
         if (!vocabulary.length) return;
         var pool = vocabulary.filter(function(w) { return masteredWords.indexOf(w.word) === -1; });
+        if (typeof spellModePool === 'function') {
+            var scopedPool = spellModePool(vocabulary);
+            if (scopedPool && scopedPool.length) pool = scopedPool;
+        }
         if (!pool.length) pool = vocabulary;
         spellWord = pool[Math.floor(Math.random() * pool.length)];
         $('spellDef').textContent = spellWord.definition;

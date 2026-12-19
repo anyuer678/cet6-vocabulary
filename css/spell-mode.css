@@ -25,3 +25,17 @@
     margin-bottom: 12px;
     text-align: center;
 }
+
+.spell-mode-scope {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.spell-mode-scope .filter-chip {
+    white-space: nowrap;
+    padding: 5px 10px;
+    font-size: 13px;
+}

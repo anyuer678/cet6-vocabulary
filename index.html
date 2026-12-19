@@ -199,6 +199,11 @@ html,body{background:var(--bg,#faf8f2)!important;background-size:cover!important
         <button class="btn btn-outline btn-sm" onclick="spellModeBack()" id="btnSpellBack">返回练习</button>
       </div>
       <div class="spell-mode-stats" id="spellModeStats">本轮已默写 0 题 · 正确 0 · 正确率 0%</div>
+      <div class="spell-mode-scope" id="spellModeScope">
+        <button class="filter-chip active" id="spellScopeNew" onclick="spellModeSetScope('new')">全部未掌握</button>
+        <button class="filter-chip" id="spellScopeWrong" onclick="spellModeSetScope('wrong')">只默写错词本</button>
+        <button class="filter-chip" id="spellScopeFavorite" onclick="spellModeSetScope('favorite')">只默写收藏</button>
+      </div>
       <div class="word-card">
         <div class="text-xs text-gray-400 mb-2">根据释义和音标拼写单词</div>
         <div class="def-display" id="spellDef">---</div>
