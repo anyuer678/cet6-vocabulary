@@ -47,3 +47,23 @@
 .search-history-clear:hover {
     color: var(--danger);
 }
+
+.search-history-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.search-history-del {
+    background: none;
+    border: none;
+    color: var(--text-tertiary);
+    padding: 0 2px;
+    font-size: 13px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.search-history-del:hover {
+    color: var(--danger);
+}

@@ -46,6 +46,19 @@ function searchHistoryPush(text) {
     return true;
 }
 
+function searchHistoryRemove(q) {
+    var key = String(q || '').toLowerCase();
+    if (!key) return;
+    var list = searchHistoryLoad(), out = [], i;
+    for (i = 0; i < list.length; i++) {
+        if (list[i].toLowerCase() !== key) out.push(list[i]);
+    }
+    if (out.length === list.length) return;
+    searchHistorySave(out);
+    searchHistoryRender(out);
+    if (typeof showToast === 'function') showToast('已删除最近搜索 ' + q, 'info');
+}
+
 function searchHistoryClear() {
     searchHistorySave([]);
     searchHistoryRender([]);
@@ -88,6 +101,8 @@ function searchHistoryRender(list) {
     label.textContent = '最近搜索';
     box.appendChild(label);
     for (var i = 0; i < list.length; i++) {
+        var item = document.createElement('span');
+        item.className = 'search-history-item';
         var chip = document.createElement('button');
         chip.type = 'button';
         chip.className = 'search-history-chip';
@@ -96,7 +111,18 @@ function searchHistoryRender(list) {
         (function(q) {
             chip.addEventListener('click', function() { searchHistoryApply(q); });
         })(list[i]);
-        box.appendChild(chip);
+        var del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'search-history-del';
+        del.textContent = '×';
+        del.title = '删除 ' + list[i];
+        del.setAttribute('aria-label', '删除 ' + list[i]);
+        (function(q) {
+            del.addEventListener('click', function() { searchHistoryRemove(q); });
+        })(list[i]);
+        item.appendChild(chip);
+        item.appendChild(del);
+        box.appendChild(item);
     }
     var clear = document.createElement('button');
     clear.type = 'button';
