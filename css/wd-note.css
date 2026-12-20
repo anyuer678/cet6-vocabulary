@@ -1,0 +1,8 @@
+.wd-note-block { margin: 12px 0 2px; padding-top: 10px; border-top: 1px dashed var(--border); }
+.wd-note-title { font-size: 12px; color: var(--text-tertiary); margin-bottom: 6px; }
+.wd-note-text { font-size: 13px; line-height: 1.55; color: var(--text); white-space: pre-wrap; word-break: break-word; max-height: 96px; overflow-y: auto; margin-bottom: 8px; }
+.wd-note-text.wd-note-empty { color: var(--text-tertiary); }
+.wd-note-row { display: flex; align-items: stretch; gap: 6px; }
+.wd-note-input { flex: 1 1 auto; min-width: 0; height: 32px; padding: 5px 8px; font-size: 13px; line-height: 1.4; font-family: inherit; color: var(--text); background: rgba(127, 127, 127, 0.06); border: 1px solid var(--border); border-radius: var(--r-sm); resize: none; outline: none; box-sizing: border-box; }
+.wd-note-input:focus { border-color: var(--primary); }
+.wd-note-save { flex: 0 0 auto; white-space: nowrap; }
