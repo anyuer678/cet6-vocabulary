@@ -1,0 +1,5 @@
+.wd-example-wrap { position: relative; }
+.wd-example-wrap.wd-example-has-speak .word-detail-example { padding-right: 60px; }
+.wd-example-speak-btn { position: absolute; top: 8px; right: 8px; height: 26px; padding: 0 10px; font-size: 12px; line-height: 24px; font-style: normal; font-weight: 600; white-space: nowrap; border: 1px solid var(--border, #D9D0B8); border-radius: 999px; background: transparent; color: var(--primary-dark, #5a6b3a); cursor: pointer; }
+.wd-example-speak-btn.speaking { background: var(--primary, #5a6b3a); border-color: var(--primary, #5a6b3a); color: #fff; }
+html[data-color-mode="dark"] .wd-example-speak-btn.speaking { color: #1d2018; }
