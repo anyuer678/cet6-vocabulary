@@ -611,6 +611,7 @@ html,body{background:var(--bg,#faf8f2)!important;background-size:cover!important
         <button class="btn btn-outline btn-sm" id="notesCardBtn" onclick="notesCardToggle()">笔记卡片</button>
         <button type="button" class="btn btn-outline btn-sm" id="notesCopyAllBtn" onclick="notesCopyAll()">复制全部</button>
         <button type="button" class="btn btn-outline btn-sm" id="notesExportTxtBtn" onclick="notesExportTxt()">导出 TXT</button>
+<button type="button" class="btn btn-outline btn-sm" id="notesRecallBtn" onclick="notesRecallRandom()">随机回顾</button>
         <input type="file" id="notesBackupInput" accept=".json,application/json" style="display:none" onchange="notesBackupPicked(event)">
       </div>
       <div id="notesCardBox" style="display:none"></div>
@@ -1250,6 +1251,7 @@ var EMBEDDED_VOCABULARY = [{"word":"abnormal","phonetic":"/æbˈnɔːml/","pos":
 <script src="js/notes-copy.js"></script>
 <script src="js/notes-copy-all.js"></script>
 <script src="js/notes-export-txt.js"></script>
+<script src="js/notes-recall.js"></script>
 <script>window.$ = window.$ || function(id) { return document.getElementById(id); };</script>
 
 <script>

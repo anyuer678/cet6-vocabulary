@@ -10,7 +10,7 @@ module.exports = async a => {
 
   const bar = await a.ev("(function(){ var b = document.getElementById('notesCopyAllBtn'); var row = b ? b.parentNode : null; var ids = row ? Array.prototype.map.call(row.querySelectorAll('button'), function(x){ return x.id; }) : []; var prev = b ? b.previousElementSibling : null; return JSON.stringify({ exists: !!b, tag: b ? b.tagName + ':' + b.type : '', text: b ? b.textContent : '', inRow: !!(row && row.contains(document.getElementById('notesCardBtn'))), prevId: prev ? prev.id : '', ids: ids, shown: !!(b && b.getClientRects().length > 0) }); })()");
   const b0 = JSON.parse(bar);
-  a.check('顶部按钮行在「笔记卡片」后多出「复制全部」按钮，原导出、导入、笔记卡片按钮仍在且顺序不变', b0.exists && b0.tag === 'BUTTON:button' && b0.text === '复制全部' && b0.inRow && b0.prevId === 'notesCardBtn' && b0.ids.join(',').indexOf('notesExportBtn,notesImportBtn,notesCardBtn,notesCopyAllBtn') === 0 && b0.ids.length <= 5 && b0.shown, bar);
+  a.check('顶部按钮行在「笔记卡片」后多出「复制全部」按钮，原导出、导入、笔记卡片按钮仍在且顺序不变', b0.exists && b0.tag === 'BUTTON:button' && b0.text === '复制全部' && b0.inRow && b0.prevId === 'notesCardBtn' && b0.ids.join(',').indexOf('notesExportBtn,notesImportBtn,notesCardBtn,notesCopyAllBtn') === 0 && b0.ids.length <= 6 && b0.shown, bar);
 
   // 1. 一条笔记都没有时点「复制全部」不复制也不提示
   await a.ev("Object.defineProperty(navigator, 'clipboard', { value: { writeText: function(t) { window.__copied = t; return Promise.resolve(); } }, configurable: true, writable: true }); window.__copied = null; document.getElementById('toastContainer').textContent = ''; document.getElementById('notesCopyAllBtn').click(); true");
