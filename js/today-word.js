@@ -3,6 +3,7 @@
 /* ============ 今日一词：背诵页顶部按日期轮换展示一个词，未掌握的优先 ============ */
 
 var todayWordCurrent = null;
+var todayWordShownKey = null;
 
 function todayWordPad(n) {
     return (n < 10 ? '0' : '') + n;
@@ -83,10 +84,32 @@ function renderTodayWord(date) {
     if (!bar) return;
     if (typeof vocabulary === 'undefined' || !vocabulary || !vocabulary.length) {
         todayWordCurrent = null;
+        todayWordShownKey = null;
         bar.style.display = 'none';
         return;
     }
     todayWordPick(vocabulary, (typeof masteredWords !== 'undefined' ? masteredWords : []), date);
+    todayWordShownKey = todayWordDateKey(date || new Date());
+}
+
+/* 跨天自动刷新：卡片日期不是今天就按新的一天重新选词并提示，返回是否刷新过 */
+function todayWordCheckDate(nowDate) {
+    var d = nowDate || new Date();
+    var key = todayWordDateKey(d);
+    if (!todayWordShownKey || todayWordShownKey === key) return false;
+    renderTodayWord(d);
+    if (!todayWordCurrent || !todayWordCurrent.word) return false;
+    if (typeof showToast === 'function') showToast('新的一天，今日一词换成了 ' + todayWordCurrent.word, 'info');
+    return true;
+}
+
+/* 应用一直开着跨过零点：每分钟查一次，切回页面或窗口获得焦点时也查一次 */
+function todayWordAutoStart() {
+    setInterval(function() { todayWordCheckDate(); }, 60000);
+    document.addEventListener('visibilitychange', function() {
+        if (!document.hidden) todayWordCheckDate();
+    });
+    window.addEventListener('focus', function() { todayWordCheckDate(); });
 }
 
 function todayWordOpen() {
@@ -179,3 +202,4 @@ function todayWordReset() {
 })();
 
 renderTodayWord();
+todayWordAutoStart();
