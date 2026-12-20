@@ -19,20 +19,38 @@ function todayWordDayNumber(d) {
     return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
 }
 
+function todayWordPool(words, mastered) {
+    var pool = [];
+    if (!words || !words.length) return pool;
+    var done = {};
+    var i, item;
+    mastered = mastered || [];
+    for (i = 0; i < mastered.length; i++) done[mastered[i]] = true;
+    for (i = 0; i < words.length; i++) {
+        item = words[i];
+        if (item && item.word && !done[item.word]) pool.push(item);
+    }
+    if (!pool.length) pool = words.slice();
+    return pool;
+}
+
+/* 按日期算某一天的今日词，不改动卡片和全局状态（当天换过词也按换过的算） */
+function todayWordCalc(words, mastered, date) {
+    if (!words || !words.length) return null;
+    var d = date || new Date();
+    var key = todayWordDateKey(d);
+    var pool = todayWordPool(words, mastered);
+    if (!pool.length) return null;
+    var idx = (((todayWordDayNumber(d) + todayWordSwapRead(key)) % pool.length) + pool.length) % pool.length;
+    return pool[idx] || null;
+}
+
 function todayWordPickDate(words, mastered, dayNumber, dateKey, offset) {
     if (!words || !words.length) {
         todayWordCurrent = null;
         return null;
     }
-    var done = {};
-    var i, item;
-    mastered = mastered || [];
-    for (i = 0; i < mastered.length; i++) done[mastered[i]] = true;
-    var pool = [];
-    for (i = 0; i < words.length; i++) {
-        item = words[i];
-        if (item && item.word && !done[item.word]) pool.push(item);
-    }
+    var pool = todayWordPool(words, mastered);
     if (!pool.length) pool = words;
     var idx = (((dayNumber + (offset || 0)) % pool.length) + pool.length) % pool.length;
     todayWordCurrent = pool[idx];
@@ -86,10 +104,12 @@ function renderTodayWord(date) {
         todayWordCurrent = null;
         todayWordShownKey = null;
         bar.style.display = 'none';
+        todayWordHistoryRender();
         return;
     }
     todayWordPick(vocabulary, (typeof masteredWords !== 'undefined' ? masteredWords : []), date);
     todayWordShownKey = todayWordDateKey(date || new Date());
+    todayWordHistoryRender();
 }
 
 /* 跨天自动刷新：卡片日期不是今天就按新的一天重新选词并提示，返回是否刷新过 */
@@ -192,6 +212,98 @@ function todayWordReset() {
     }
 }
 
+/* ============ 近七天回顾：列出最近七天每天按日期轮换的今日词 ============ */
+
+var todayWordHistoryOpen = false;
+
+function todayWordHistoryInit() {
+    var bar = $('todayWordBar');
+    if (!bar || $('todayWordHistoryBtn')) return;
+    var row = document.createElement('div');
+    row.className = 'today-word-history-row';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'todayWordHistoryBtn';
+    btn.className = 'today-word-swap';
+    btn.textContent = '近七天';
+    btn.title = '看看最近七天的今日一词';
+    btn.onclick = function(e) {
+        e.stopPropagation();
+        todayWordHistoryToggle();
+    };
+    row.appendChild(btn);
+    bar.appendChild(row);
+    var panel = document.createElement('div');
+    panel.id = 'todayWordHistory';
+    panel.className = 'today-word-history';
+    panel.style.display = 'none';
+    if (bar.parentNode) bar.parentNode.insertBefore(panel, bar.nextSibling);
+}
+
+function todayWordHistoryRender() {
+    var panel = $('todayWordHistory');
+    var bar = $('todayWordBar');
+    if (!panel) return;
+    if (!todayWordHistoryOpen || !bar || bar.style.display === 'none' || typeof vocabulary === 'undefined' || !vocabulary || !vocabulary.length) {
+        panel.textContent = '';
+        panel.style.display = 'none';
+        return;
+    }
+    panel.textContent = '';
+    var mastered = (typeof masteredWords !== 'undefined' ? masteredWords : []);
+    var now = new Date();
+    for (var back = 6; back >= 0; back--) {
+        var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - back);
+        var key = todayWordDateKey(d);
+        var item = todayWordCalc(vocabulary, mastered, d);
+        if (!item || !item.word) continue;
+        var row = document.createElement('button');
+        row.type = 'button';
+        row.className = back === 0 ? 'today-word-history-item today-word-history-today' : 'today-word-history-item';
+        row.setAttribute('data-date', key);
+        var dateEl = document.createElement('span');
+        dateEl.className = 'today-word-history-date';
+        dateEl.textContent = key.slice(5) + (back === 0 ? ' 今天' : '');
+        var wordEl = document.createElement('span');
+        wordEl.className = 'today-word-history-word';
+        wordEl.textContent = item.word;
+        row.appendChild(dateEl);
+        row.appendChild(wordEl);
+        if (item.phonetic) {
+            var phEl = document.createElement('span');
+            phEl.className = 'today-word-history-phonetic';
+            phEl.textContent = item.phonetic;
+            row.appendChild(phEl);
+        }
+        if (item.pos) {
+            var posEl = document.createElement('span');
+            posEl.className = 'today-word-history-pos';
+            posEl.textContent = item.pos;
+            row.appendChild(posEl);
+        }
+        var defEl = document.createElement('span');
+        defEl.className = 'today-word-history-def';
+        defEl.textContent = item.definition || '';
+        row.appendChild(defEl);
+        row.onclick = (function(w) {
+            return function() {
+                if (typeof showWordDetail === 'function') showWordDetail(w);
+            };
+        })(item.word);
+        panel.appendChild(row);
+    }
+    var tip = document.createElement('div');
+    tip.className = 'today-word-history-tip';
+    tip.textContent = '点某一行打开该词详情；按日期轮换，不含当天手动换过的记录';
+    panel.appendChild(tip);
+    panel.style.display = '';
+}
+
+function todayWordHistoryToggle() {
+    todayWordHistoryOpen = !todayWordHistoryOpen;
+    todayWordHistoryRender();
+}
+
 /* 接在单词弹窗关闭钩子后面：弹窗里改过收藏，卡片按钮跟着刷新 */
 (function() {
     var prev = typeof onWordDetailClosed === 'function' ? onWordDetailClosed : null;
@@ -201,5 +313,6 @@ function todayWordReset() {
     };
 })();
 
+todayWordHistoryInit();
 renderTodayWord();
 todayWordAutoStart();

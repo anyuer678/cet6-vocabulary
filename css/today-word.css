@@ -90,3 +90,77 @@ html[data-color-mode="dark"] .today-word-swap.today-word-fav-on {
 .today-word-reset {
   padding: 0 5px;
 }
+/* 近七天回顾：卡片底部入口与下方展开的七天词表 */
+.today-word-history-row {
+  margin-top: 4px;
+}
+.today-word-history {
+  margin: -8px 0 12px;
+  padding: 4px 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid rgba(var(--accent-rgb, 90, 107, 58), 0.18);
+  background: rgba(var(--accent-rgb, 90, 107, 58), 0.04);
+  text-align: left;
+}
+.today-word-history-item {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  width: 100%;
+  padding: 5px 0;
+  font-size: 12px;
+  text-align: left;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  border-top: 1px solid rgba(var(--accent-rgb, 90, 107, 58), 0.12);
+  cursor: pointer;
+}
+.today-word-history-item:first-child {
+  border-top: 0;
+}
+.today-word-history-today {
+  background: rgba(var(--accent-rgb, 90, 107, 58), 0.1);
+}
+.today-word-history-date {
+  flex: none;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+.today-word-history-today .today-word-history-date {
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+.today-word-history-word {
+  font-family: var(--font-serif-en, Georgia, serif);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.today-word-history-phonetic {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.today-word-history-pos {
+  font-size: 11px;
+  color: var(--warning-dark, #d97706);
+  white-space: nowrap;
+}
+.today-word-history-def {
+  flex-basis: 100%;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.today-word-history-tip {
+  padding: 4px 0 2px;
+  border-top: 1px solid rgba(var(--accent-rgb, 90, 107, 58), 0.12);
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
