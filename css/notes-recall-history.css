@@ -1,0 +1,32 @@
+/* 笔记页随机回顾记录面板：展开在顶部按钮行下方，复用 filter-chip 显示词。 */
+
+.notes-recall-history {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  background: var(--bg-card-2, #F5EFE0);
+  border: 1px solid var(--border-soft, #E8DFC8);
+  border-radius: var(--r-sm, 8px);
+}
+
+.notes-recall-history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.notes-recall-history-title {
+  font-size: 12px;
+  color: var(--text-secondary, #6B6B5C);
+}
+
+.notes-recall-history-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.notes-recall-history-word {
+  white-space: nowrap;
+}
