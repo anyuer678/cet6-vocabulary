@@ -54,7 +54,8 @@ function litCardDraw(work) {
     var W = 400, padX = 24, tileW = W - padX * 2, innerX = padX + 16, innerW = tileW - 32;
     var headerH = 112, footerH = 48, gap = 10;
     var canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
-    var defFont = '13px sans-serif', items = [], y, i, total, line, h, wrong;
+    var defFont = poemSkinFont(13, false), items = [], y, i, total, line, h, wrong;
+    var pal = poemSkinPalette('qingci');
 
     ctx.font = defFont;
     for (i = 0; i < shown.length; i++) {
@@ -72,83 +73,80 @@ function litCardDraw(work) {
     canvas.width = W;
     canvas.height = total;
 
-    var grad = ctx.createLinearGradient(0, 0, 0, total);
-    grad.addColorStop(0, '#5a6b3a');
-    grad.addColorStop(1, '#8a9a63');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, W, total);
+    poemSkinBg(ctx, W, total, pal);
+    poemSkinFrame(ctx, W, total, pal);
+    poemSkinSeal(ctx, W - 54, 24, 26, '词', pal);
 
     ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(255,255,255,0.85)';
-    ctx.font = 'bold 12px sans-serif';
-    ctx.fillText('生词卡片', W / 2, 32);
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 22px sans-serif';
+    ctx.fillStyle = pal.soft;
+    ctx.font = poemSkinFont(12, true);
+    ctx.fillText('生词卡片', W / 2, 34);
+    ctx.fillStyle = pal.ink;
+    ctx.font = poemSkinFont(22, true);
     ctx.fillText(litCardFit(ctx, '《' + (work.title || '未命名') + '》', tileW), W / 2, 64);
-    ctx.font = '12px sans-serif';
-    ctx.fillStyle = 'rgba(255,255,255,0.88)';
+    ctx.font = poemSkinFont(12, false);
+    ctx.fillStyle = pal.soft;
     wrong = 0;
     for (i = 0; i < words.length; i++) if (words[i].status === 'wrong') wrong++;
     ctx.fillText(litCardFit(ctx, (work.author ? work.author + ' · ' : '') + '待学 ' + words.length + ' 词' + (wrong ? '（错词 ' + wrong + '）' : ''), tileW), W / 2, 88);
+    poemSkinDivider(ctx, W / 2 - 50, 96, 100, pal);
 
     for (i = 0; i < items.length; i++) {
         var item = items[i], w = item.w, ty = item.y, rightX = padX + tileW - 12, pill, pillW, pillX, countText, x, wordText, bound;
-        ctx.fillStyle = 'rgba(255,255,255,0.95)';
-        litCardRound(ctx, padX, ty, tileW, item.h, 12);
-        ctx.fill();
+        poemSkinTile(ctx, padX, ty, tileW, item.h, 10, pal);
 
-        ctx.font = '11px sans-serif';
+        ctx.font = poemSkinFont(11, false);
         pill = w.status === 'wrong' ? '错词' : '待学';
         pillW = ctx.measureText(pill).width + 14;
         pillX = rightX - pillW;
-        ctx.fillStyle = w.status === 'wrong' ? '#fbe3da' : '#e8eedd';
+        ctx.fillStyle = w.status === 'wrong' ? '#F3DFD9' : '#E4EBDF';
         litCardRound(ctx, pillX, ty + 10, pillW, 18, 9);
         ctx.fill();
-        ctx.fillStyle = w.status === 'wrong' ? '#a8483a' : '#4f6234';
+        ctx.fillStyle = w.status === 'wrong' ? '#A8483A' : pal.accent;
         ctx.textAlign = 'center';
         ctx.fillText(pill, pillX + pillW / 2, ty + 23);
 
         countText = w.count > 1 ? '×' + w.count : '';
-        ctx.fillStyle = '#7a7f72';
+        ctx.fillStyle = pal.soft;
         ctx.textAlign = 'right';
         if (countText) ctx.fillText(countText, pillX - 8, ty + 23);
 
         bound = pillX - (countText ? ctx.measureText(countText).width + 8 : 0) - 8;
         x = innerX;
         ctx.textAlign = 'left';
-        ctx.font = 'bold 18px sans-serif';
+        ctx.font = poemSkinFont(18, true);
         wordText = litCardFit(ctx, w.word, bound - x);
-        ctx.fillStyle = '#2f3a24';
+        ctx.fillStyle = pal.ink;
         ctx.fillText(wordText, x, ty + 27);
         x += ctx.measureText(wordText).width + 8;
         if (w.entry && w.entry.phonetic) {
-            ctx.font = '12px sans-serif';
+            ctx.font = poemSkinFont(12, false);
             wordText = litCardFit(ctx, w.entry.phonetic, bound - x);
             if (x + ctx.measureText(wordText).width <= bound) {
-                ctx.fillStyle = '#6f7568';
+                ctx.fillStyle = pal.soft;
                 ctx.fillText(wordText, x, ty + 26);
                 x += ctx.measureText(wordText).width + 8;
             }
         }
         if (w.entry && w.entry.pos) {
-            ctx.font = '11px sans-serif';
+            ctx.font = poemSkinFont(11, false);
             wordText = litCardFit(ctx, w.entry.pos, bound - x);
             if (x + ctx.measureText(wordText).width <= bound) {
-                ctx.fillStyle = '#5a6b3a';
+                ctx.fillStyle = pal.accent;
                 ctx.fillText(wordText, x, ty + 25);
             }
         }
 
         ctx.font = defFont;
-        ctx.fillStyle = '#4a4f45';
+        ctx.fillStyle = pal.ink;
         for (h = 0; h < item.lines.length; h++) {
             ctx.fillText(litCardFit(ctx, item.lines[h], innerW), innerX, ty + 46 + h * 18);
         }
     }
 
     ctx.textAlign = 'center';
-    ctx.font = '11px sans-serif';
-    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    ctx.font = poemSkinFont(11, false);
+    ctx.fillStyle = pal.soft;
     var d = new Date();
     var dateText = d.getFullYear() + '-' + litCardPad(d.getMonth() + 1) + '-' + litCardPad(d.getDate());
     if (words.length > LIT_CARD_MAX) {

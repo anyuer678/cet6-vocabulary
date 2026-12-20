@@ -198,57 +198,58 @@ function reportRound(ctx, x, y, w, h, r) {
 
 /* 分享卡片：画法和现有的统计卡片一致（渐变底、圆角块） */
 function reportDrawCard(range, data) {
-    var canvas = document.createElement('canvas'), W = 400, H = 470, ctx, grad, tiles, i, x, bw, bh;
+    var canvas = document.createElement('canvas'), W = 400, H = 470, ctx, pal, tiles, i, x, bw, bh;
     canvas.width = W;
     canvas.height = H;
     ctx = canvas.getContext('2d');
-    grad = ctx.createLinearGradient(0, 0, 0, H);
-    grad.addColorStop(0, '#6366f1');
-    grad.addColorStop(1, '#8b5cf6');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, W, H);
+    pal = poemSkinPalette('xuan');
+    poemSkinBg(ctx, W, H, pal);
+    poemSkinFrame(ctx, W, H, pal);
+    poemSkinSeal(ctx, W - 56, 26, 30, '学', pal);
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 24px sans-serif';
-    ctx.fillText('CET-6 学习' + (range.mode === 'week' ? '周报' : '月报'), W / 2, 48);
-    ctx.font = '13px sans-serif';
-    ctx.fillStyle = 'rgba(255,255,255,0.85)';
-    ctx.fillText(reportTitle(range), W / 2, 72);
+    ctx.fillStyle = pal.ink;
+    ctx.font = poemSkinFont(24, true);
+    ctx.fillText('CET-6 学习' + (range.mode === 'week' ? '周报' : '月报'), W / 2, 54);
+    ctx.font = poemSkinFont(13, false);
+    ctx.fillStyle = pal.soft;
+    ctx.fillText(reportTitle(range), W / 2, 78);
+    poemSkinDivider(ctx, W / 2 - 60, 90, 120, pal);
 
     tiles = [[String(data.learned), '学习（词）'], [data.gain !== null ? String(data.gain) : String(data.todayMastered), data.gain !== null ? '新掌握' : '今日新掌握'],
         [String(data.newWrong), '新进错词'], [String(data.checkins), '打卡（天）']];
     for (i = 0; i < tiles.length; i++) {
         x = 30 + i * 85;
-        ctx.fillStyle = 'rgba(255,255,255,0.14)';
-        reportRound(ctx, x, 96, 75, 76, 12);
-        ctx.fill();
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 26px sans-serif';
-        ctx.fillText(tiles[i][0], x + 37.5, 138);
-        ctx.font = '11px sans-serif';
-        ctx.fillStyle = 'rgba(255,255,255,0.85)';
-        ctx.fillText(tiles[i][1], x + 37.5, 158);
+        poemSkinTile(ctx, x, 104, 75, 76, 10, pal);
+        ctx.fillStyle = pal.accent;
+        ctx.font = poemSkinFont(26, true);
+        ctx.fillText(tiles[i][0], x + 37.5, 146);
+        ctx.font = poemSkinFont(11, false);
+        ctx.fillStyle = pal.soft;
+        ctx.fillText(tiles[i][1], x + 37.5, 166);
     }
 
     ctx.textAlign = 'left';
-    ctx.font = '12px sans-serif';
-    ctx.fillText('每日学习量' + (data.bestCount ? '，最多一天 ' + data.bestCount + ' 词' : ''), 30, 204);
+    ctx.font = poemSkinFont(12, false);
+    ctx.fillStyle = pal.soft;
+    ctx.fillText('每日学习量' + (data.bestCount ? '，最多一天 ' + data.bestCount + ' 词' : ''), 30, 214);
     bw = 340 / data.days.length;
     for (i = 0; i < data.days.length; i++) {
-        bh = Math.max(3, Math.round(data.days[i].count / (data.max || 1) * 112));
-        ctx.fillStyle = i === data.days.length - 1 ? '#ffffff' : 'rgba(255,255,255,0.6)';
-        reportRound(ctx, 30 + i * bw + bw * 0.2, 332 - bh, Math.max(2, bw * 0.6), bh, 3);
+        bh = Math.max(3, Math.round(data.days[i].count / (data.max || 1) * 106));
+        ctx.fillStyle = pal.accent;
+        ctx.globalAlpha = i === data.days.length - 1 ? 0.92 : 0.45;
+        reportRound(ctx, 30 + i * bw + bw * 0.2, 338 - bh, Math.max(2, bw * 0.6), bh, 3);
         ctx.fill();
     }
-    ctx.fillStyle = 'rgba(255,255,255,0.35)';
-    ctx.fillRect(30, 334, 340, 1);
-    ctx.font = '13px sans-serif';
-    ctx.fillStyle = 'rgba(255,255,255,0.9)';
-    ctx.fillText(reportCompare(data.learned, data.prevLearned, range.mode === 'week' ? '上周同期' : '上月同期') + ' · 错词本现有 ' + data.wrongTotal + ' 个', 30, 372);
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = pal.line;
+    ctx.fillRect(30, 340, 340, 1);
+    ctx.font = poemSkinFont(13, false);
+    ctx.fillStyle = pal.ink;
+    ctx.fillText(reportCompare(data.learned, data.prevLearned, range.mode === 'week' ? '上周同期' : '上月同期') + ' · 错词本现有 ' + data.wrongTotal + ' 个', 30, 378);
     ctx.textAlign = 'center';
-    ctx.font = '11px sans-serif';
-    ctx.fillStyle = 'rgba(255,255,255,0.7)';
-    ctx.fillText('CET-6 词汇学习', W / 2, H - 24);
+    ctx.font = poemSkinFont(11, false);
+    ctx.fillStyle = pal.soft;
+    ctx.fillText('CET-6 词汇学习 · 宣纸', W / 2, H - 22);
     return canvas;
 }
 

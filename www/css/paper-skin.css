@@ -1,0 +1,100 @@
+/* === 宣纸皮肤：html 上有 data-skin="paper" 时生效（默认关闭） ===
+   纸纹底、双线卡片、衬线标题；与深色模式、主题色叠加，只做外观，不改布局与功能。 */
+
+html[data-skin="paper"] body {
+  background-color: #F2ECE0;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(138, 42, 42, 0.05) 0, rgba(138, 42, 42, 0.05) 2px, transparent 2.5px),
+    radial-gradient(circle at 72% 38%, rgba(90, 76, 58, 0.07) 0, rgba(90, 76, 58, 0.07) 1.6px, transparent 2.1px),
+    radial-gradient(ellipse at 32% 78%, rgba(110, 96, 74, 0.06) 0, rgba(110, 96, 74, 0.06) 3px, transparent 3.6px),
+    linear-gradient(90deg, rgba(120, 100, 70, 0.03) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(120, 100, 70, 0.03) 1px, transparent 1px);
+  background-size: 97px 89px, 131px 127px, 173px 157px, 37px 37px, 37px 37px;
+}
+
+html[data-skin="paper"] .card {
+  background-color: #FAF6EC;
+  background-image:
+    linear-gradient(180deg, rgba(255, 252, 244, 0.9), rgba(247, 241, 229, 0.9));
+  border: 1px solid #D6C9B2;
+  box-shadow: 0 1px 0 #FFFDF8 inset, 0 0 0 3px #FAF6EC inset, 0 0 0 4px #E6DBC5 inset, 0 4px 14px rgba(90, 72, 44, 0.08);
+}
+
+html[data-skin="paper"] .card h1,
+html[data-skin="paper"] .card h2,
+html[data-skin="paper"] .card h3 {
+  font-family: var(--font-serif-cn);
+  letter-spacing: 0.06em;
+  color: #3A342B;
+}
+
+html[data-skin="paper"] .card h3::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 7px;
+  vertical-align: 1px;
+  border-radius: 2px;
+  background: var(--accent-btn, #8A2A2A);
+  box-shadow: 0 0 0 2px rgba(138, 42, 42, 0.14);
+}
+
+html[data-skin="paper"] .btn-outline {
+  background-color: #FBF7EE;
+  border-color: #C9BCA4;
+  color: #3A342B;
+}
+
+html[data-skin="paper"] .btn-primary {
+  box-shadow: 0 2px 0 rgba(90, 60, 40, 0.18);
+}
+
+html[data-skin="paper"] .input,
+html[data-skin="paper"] input[type="text"],
+html[data-skin="paper"] input[type="search"] {
+  background-color: #FFFCF5;
+  border-color: #D6C9B2;
+}
+
+html[data-skin="paper"] .tab-content.active .card:first-child {
+  position: relative;
+}
+
+html[data-skin="paper"] #todayWordBar,
+html[data-skin="paper"] .exam-bar {
+  background-color: #FCF8EF;
+  border-color: #DCCFB8;
+}
+
+html[data-skin="paper"][data-color-mode="dark"] body {
+  background-color: #1A1A1A;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(245, 241, 232, 0.05) 0, rgba(245, 241, 232, 0.05) 2px, transparent 2.5px),
+    radial-gradient(circle at 72% 38%, rgba(245, 241, 232, 0.04) 0, rgba(245, 241, 232, 0.04) 1.6px, transparent 2.1px),
+    linear-gradient(90deg, rgba(245, 241, 232, 0.025) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(245, 241, 232, 0.025) 1px, transparent 1px);
+  background-size: 97px 89px, 131px 127px, 37px 37px, 37px 37px;
+}
+
+html[data-skin="paper"][data-color-mode="dark"] .card {
+  background-color: #232323;
+  background-image: linear-gradient(180deg, rgba(40, 40, 40, 0.94), rgba(32, 32, 32, 0.94));
+  border-color: #4A443A;
+  box-shadow: 0 0 0 3px #232323 inset, 0 0 0 4px #39332B inset, 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+html[data-skin="paper"][data-color-mode="dark"] .card h3,
+html[data-skin="paper"][data-color-mode="dark"] .card h1,
+html[data-skin="paper"][data-color-mode="dark"] .card h2 {
+  color: #F1EADB;
+}
+
+html[data-skin="paper"][data-color-mode="dark"] .btn-outline,
+html[data-skin="paper"][data-color-mode="dark"] .input,
+html[data-skin="paper"][data-color-mode="dark"] #todayWordBar,
+html[data-skin="paper"][data-color-mode="dark"] .exam-bar {
+  background-color: #2B2B2B;
+  border-color: #4F483D;
+  color: #EDE6D6;
+}

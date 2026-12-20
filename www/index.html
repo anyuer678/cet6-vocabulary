@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="css/dark-mode.css">
 <link rel="stylesheet" href="css/print-list.css">
 <link rel="stylesheet" href="css/accent-color.css">
+<link rel="stylesheet" href="css/paper-skin.css">
 <link rel="stylesheet" href="css/today-word.css">
 <link rel="stylesheet" href="css/word-roots.css">
 <link rel="stylesheet" href="css/spell-mode.css">
@@ -651,6 +652,14 @@ html,body{background:var(--bg,#faf8f2)!important;background-size:cover!important
           <div class="text-xs text-gray-500 mb-2">按钮、进度条和诗词圈词的高亮颜色，选后立即生效</div>
           <div class="accent-picker" id="accentPicker"></div>
         </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">宣纸皮肤</label>
+          <div class="text-xs text-gray-500 mb-2">新中式纸纹底、双线卡片与衬线标题，导出的卡片同步用宣纸配色；可和深色、主题色叠加</div>
+          <div class="flex gap-2">
+            <span class="filter-chip" id="paperSkinOffChip" onclick="setPaperSkin(false)">默认</span>
+            <span class="filter-chip" id="paperSkinOnChip" onclick="setPaperSkin(true)">宣纸</span>
+          </div>
+        </div>
         <div class="flex items-center gap-3">
           <input type="checkbox" id="reminderEnabled" checked class="w-4 h-4 accent-indigo-600">
           <label class="text-sm">启用每日学习提醒</label>
@@ -1252,6 +1261,8 @@ var EMBEDDED_VOCABULARY = [{"word":"abnormal","phonetic":"/æbˈnɔːml/","pos":
 <script src="js/notes-copy-all.js"></script>
 <script src="js/notes-export-txt.js"></script>
 <script src="js/notes-recall.js"></script>
+<script src="js/poem-skin.js"></script>
+<script src="js/paper-skin.js"></script>
 <script>window.$ = window.$ || function(id) { return document.getElementById(id); };</script>
 
 <script>
